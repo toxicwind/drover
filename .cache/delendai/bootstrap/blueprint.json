@@ -1,0 +1,152 @@
+{
+	"generatedAt": "2026-10-21T04:10:19.303Z",
+	"blueprint": {
+		"serverName": "mcp-project-drover",
+		"namespacePrefix": "drover",
+		"targetDir": ".",
+		"projectType": "library",
+		"plugins": [
+			"rules"
+		],
+		"tools": [
+			{
+				"name": "check_project_state",
+				"description": "Single source of truth the agent calls first each turn: returns conventions, gates and what to do next."
+			},
+			{
+				"name": "get_validation_matrix",
+				"description": "Returns the quality-gate commands per scope."
+			},
+			{
+				"name": "audit_public_api",
+				"description": "Flags breaking changes to the exported surface."
+			},
+			{
+				"name": "run_typecheck",
+				"description": "Run the project's typecheck command and return a structured pass/fail report."
+			},
+			{
+				"name": "run_package",
+				"description": "Run the project's package command and return a structured pass/fail report."
+			},
+			{
+				"name": "run_compile",
+				"description": "Run the project's compile command and return a structured pass/fail report."
+			},
+			{
+				"name": "run_watch",
+				"description": "Run the project's watch command and return a structured pass/fail report."
+			},
+			{
+				"name": "run_install-extension",
+				"description": "Run the project's install-extension command and return a structured pass/fail report."
+			},
+			{
+				"name": "run_sidecar:build",
+				"description": "Run the project's sidecar:build command and return a structured pass/fail report."
+			},
+			{
+				"name": "run_sidecar:package",
+				"description": "Run the project's sidecar:package command and return a structured pass/fail report."
+			},
+			{
+				"name": "run_sidecar:install",
+				"description": "Run the project's sidecar:install command and return a structured pass/fail report."
+			}
+		],
+		"prompts": [
+			{
+				"name": "start",
+				"description": "Orient and start working in this project.",
+				"body": "You are working in **drover** (`library`, `typescript`).\n\nFirst call `drover_overview` — it is the canonical map of this server's tools, plugins and a `recommendedNextAction`. Follow the recommendation.\n\n## Project shape\n\n- Type: `library`\n- Framework: _(none detected)_\n- Monorepo tool: _(none)_\n- Test runner: `unknown`\n- Package manager: `unknown`\n\n## Quality gates\n\n- `typecheck` → `tsc --noEmit`\n- `package` → `node esbuild.js && npx --no-install @vscode/vsce package --no-dependencies --target linux-x64 --out drover-1.0.0-Pens-scripts.vsix`\n- `compile` → `node esbuild.js`\n- `watch` → `node esbuild.js --watch`\n- `install-extension` → `code-insiders --install-extension drover-1.0.0-Pens-scripts.vsix --force`\n- `sidecar:build` → `cd sidecar && node esbuild.js`\n- `sidecar:package` → `cd sidecar && node esbuild.js && npx --no-install @vscode/vsce package --no-dependencies --out drover-eap-0.1.0.vsix`\n- `sidecar:install` → `code-insiders --install-extension sidecar/drover-eap-0.1.0.vsix --force`\n\n## When you change the project\n\n1. Re-run `drover_analyze_project` to refresh the analysis.\n2. If the project grew (new scripts, new framework deps, new monorepo packages), call `drover_plan_mcp_project` to refresh the blueprint and `drover_create_project` to materialise the new tools.\n3. Never invent tool names; only call what `overview` lists."
+			},
+			{
+				"name": "fix quality",
+				"description": "Run the gates and fix what fails.",
+				"body": "Run the project quality gates in this order and fix what fails:\n1. `typecheck` → `tsc --noEmit`\n1. `package` → `node esbuild.js && npx --no-install @vscode/vsce package --no-dependencies --target linux-x64 --out drover-1.0.0-Pens-scripts.vsix`\n1. `compile` → `node esbuild.js`\n1. `watch` → `node esbuild.js --watch`\n1. `install-extension` → `code-insiders --install-extension drover-1.0.0-Pens-scripts.vsix --force`\n1. `sidecar:build` → `cd sidecar && node esbuild.js`\n1. `sidecar:package` → `cd sidecar && node esbuild.js && npx --no-install @vscode/vsce package --no-dependencies --out drover-eap-0.1.0.vsix`\n1. `sidecar:install` → `code-insiders --install-extension sidecar/drover-eap-0.1.0.vsix --force`\n\nIf a gate is broken because of an external dep (downstream service, network, missing env), record it as `external-gate-blocker` with the evidence and continue."
+			}
+		],
+		"skills": [
+			{
+				"name": "project standards",
+				"description": "Closed stack and conventions of the project.",
+				"body": "## Project facts\n\n- Name: `drover`\n- Type: `library`\n- Language: `typescript`\n- Framework: `(none)`\n- Monorepo: `(none)`\n- Package manager: `unknown`\n- Test runner: `unknown`\n- MCP server: _not detected_\n- CI: _(none detected)_\n- Agent configs already in repo: _(none detected)_\n\n## Language conventions\n\n- `strict: true` in tsconfig — no implicit any.\n- Prefer `readonly` and discriminated unions over enums.\n\n",
+				"whenToUse": [
+					"Before writing or reviewing code in this project.",
+					"When a code review questions a project-wide convention."
+				]
+			}
+		],
+		"agents": [
+			{
+				"slot": "orchestrator",
+				"description": "Root orchestrator for this project."
+			}
+		],
+		"tests": true,
+		"hasExistingServer": false,
+		"adoptionStrategy": {
+			"mode": "replace",
+			"selectedCapabilities": [
+				"tools",
+				"prompts",
+				"resources",
+				"knowledge",
+				"skills",
+				"agents",
+				"mcp-config",
+				"proposal-workflow"
+			],
+			"operations": [
+				{
+					"capability": "tools",
+					"action": "replace"
+				},
+				{
+					"capability": "prompts",
+					"action": "replace"
+				},
+				{
+					"capability": "resources",
+					"action": "replace"
+				},
+				{
+					"capability": "knowledge",
+					"action": "replace"
+				},
+				{
+					"capability": "skills",
+					"action": "replace"
+				},
+				{
+					"capability": "agents",
+					"action": "replace"
+				},
+				{
+					"capability": "mcp-config",
+					"action": "replace"
+				},
+				{
+					"capability": "proposal-workflow",
+					"action": "replace"
+				}
+			],
+			"protectedCapabilities": [],
+			"requiresExplicitReplacementConsent": false
+		},
+		"defaults": {
+			"keepLegacy": false,
+			"reasons": [
+				"greenfield-safe default"
+			],
+			"warnings": []
+		},
+		"notes": [
+			"Guard the public barrel; treat exports as a contract.",
+			"Run typecheck + tests as the gate before publish.",
+			"No MCP server found: create one from this blueprint (scaffold the host project, then each tool/prompt/skill/agent).",
+			"Generate a test alongside each tool.",
+			"Recommended keepLegacy=false: greenfield-safe default."
+		]
+	}
+}

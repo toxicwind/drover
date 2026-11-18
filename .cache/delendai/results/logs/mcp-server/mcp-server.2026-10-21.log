@@ -1,0 +1,173 @@
+2026-10-21T04:10:18.918Z cli-serve#1667364 --- server started (cli-serve) ---
+2026-10-21T04:10:18.918Z cli-serve#1667364 [delendai] work refs will be named `unknown-agent` — no model or agent is declared here.
+2026-10-21T04:10:18.918Z cli-serve#1667364 [delendai]       fix: set DELENDAI_AGENT_ID to the exact model doing the work (e.g. claude-opus-5).
+2026-10-21T04:10:19.243Z cli-serve#1667364 [delendai] work doctor: 1 of 12 workflow invariant(s) do not hold — run `delendai work doctor`
+2026-10-21T04:10:19.243Z cli-serve#1667364 [delendai]   ✗ checkout-clean: 1 path(s): ?? .envrc
+2026-10-21T04:10:19.243Z cli-serve#1667364 [delendai]       fix: git restore --staged --worktree -- <path>
+2026-10-21T04:10:19.291Z cli-serve#1667364 === Server summary ===
+2026-10-21T04:10:19.291Z cli-serve#1667364   What is running, which surface is exposed, and how tools are loaded.
+2026-10-21T04:10:19.291Z cli-serve#1667364 [info] DelendAI ready
+2026-10-21T04:10:19.291Z cli-serve#1667364 version        0.1.0
+2026-10-21T04:10:19.291Z cli-serve#1667364 workspace      /home/toxic/estate/ranch/drover
+2026-10-21T04:10:19.291Z cli-serve#1667364 preset         custom
+2026-10-21T04:10:19.291Z cli-serve#1667364 surface        managed · lazy loading enabled
+2026-10-21T04:10:19.291Z cli-serve#1667364 tools          7 visible / 32 available
+2026-10-21T04:10:19.291Z cli-serve#1667364 plugins        0 configured · 0 loaded · 0 warm
+2026-10-21T04:10:19.291Z cli-serve#1667364   reason: managed by default at boot; the per-client mode is decided at MCP handshake from client capabilities (see stderr for the resolved reason)
+2026-10-21T04:10:19.291Z cli-serve#1667364 report         medium (default)
+2026-10-21T04:10:19.291Z cli-serve#1667364 
+2026-10-21T04:10:19.291Z cli-serve#1667364 === Available capabilities ===
+2026-10-21T04:10:19.291Z cli-serve#1667364   The skills and resources that can be requested when needed.
+2026-10-21T04:10:19.291Z cli-serve#1667364 skills        8 available · 0 preloaded
+2026-10-21T04:10:19.291Z cli-serve#1667364 resources     4 available
+2026-10-21T04:10:19.291Z cli-serve#1667364 
+2026-10-21T04:10:19.291Z cli-serve#1667364 === Context cost per request ===
+2026-10-21T04:10:19.291Z cli-serve#1667364   The schema tokens sent to the model for the visible tool surface.
+2026-10-21T04:10:19.291Z cli-serve#1667364 visible tools  ~1,858 tokens · 7.3 KiB of schemas
+2026-10-21T04:10:19.291Z cli-serve#1667364 full surface   ~13,614 tokens
+2026-10-21T04:10:19.291Z cli-serve#1667364 saved          ~11,756 tokens · 86.3%
+2026-10-21T04:10:19.291Z cli-serve#1667364 
+2026-10-21T04:10:19.291Z cli-serve#1667364 === Plugin loading ===
+2026-10-21T04:10:19.291Z cli-serve#1667364   Plugins loaded now and plugins waiting for their first use.
+2026-10-21T04:10:19.291Z cli-serve#1667364   loaded at startup (1): core
+2026-10-21T04:10:19.291Z cli-serve#1667364   lazy loaded on demand (0): none
+2026-10-21T04:10:19.291Z cli-serve#1667364 
+2026-10-21T04:10:19.291Z cli-serve#1667364 === Managed runtime ===
+2026-10-21T04:10:19.291Z cli-serve#1667364   Runtime policies for lazy activation, eviction, and MCP surface refreshes.
+2026-10-21T04:10:19.291Z cli-serve#1667364 lazy activation      enabled
+2026-10-21T04:10:19.291Z cli-serve#1667364 module loading       lazy
+2026-10-21T04:10:19.291Z cli-serve#1667364 internal routing     enabled
+2026-10-21T04:10:19.291Z cli-serve#1667364 idle eviction        5m
+2026-10-21T04:10:19.291Z cli-serve#1667364 max warm plugins     8
+2026-10-21T04:10:19.291Z cli-serve#1667364 list_changed needed  yes
+2026-10-21T04:10:19.291Z cli-serve#1667364 
+2026-10-21T04:10:19.308Z cli-serve#1667364 [delendai] wrote a project MCP server blueprint to .cache/delendai/bootstrap/blueprint.json; review it or call delendai_plan_mcp_project.
+2026-10-21T04:10:21.061Z cli-serve#1667636 --- server started (cli-serve) ---
+2026-10-21T04:10:21.061Z cli-serve#1667636 [delendai] work refs will be named `unknown-agent` — no model or agent is declared here.
+2026-10-21T04:10:21.061Z cli-serve#1667636 [delendai]       fix: set DELENDAI_AGENT_ID to the exact model doing the work (e.g. claude-opus-5).
+2026-10-21T04:10:21.357Z cli-serve#1667636 [delendai] work doctor: 1 of 12 workflow invariant(s) do not hold — run `delendai work doctor`
+2026-10-21T04:10:21.357Z cli-serve#1667636 [delendai]   ✗ checkout-clean: 1 path(s): ?? .envrc
+2026-10-21T04:10:21.357Z cli-serve#1667636 [delendai]       fix: git restore --staged --worktree -- <path>
+2026-10-21T04:10:21.399Z cli-serve#1667636 === Server summary ===
+2026-10-21T04:10:21.399Z cli-serve#1667636   What is running, which surface is exposed, and how tools are loaded.
+2026-10-21T04:10:21.399Z cli-serve#1667636 [info] DelendAI ready
+2026-10-21T04:10:21.399Z cli-serve#1667636 version        0.1.0
+2026-10-21T04:10:21.399Z cli-serve#1667636 workspace      /home/toxic/estate/ranch/drover
+2026-10-21T04:10:21.399Z cli-serve#1667636 preset         custom
+2026-10-21T04:10:21.399Z cli-serve#1667636 surface        managed · lazy loading enabled
+2026-10-21T04:10:21.399Z cli-serve#1667636 tools          7 visible / 32 available
+2026-10-21T04:10:21.399Z cli-serve#1667636 plugins        0 configured · 0 loaded · 0 warm
+2026-10-21T04:10:21.399Z cli-serve#1667636   reason: managed by default at boot; the per-client mode is decided at MCP handshake from client capabilities (see stderr for the resolved reason)
+2026-10-21T04:10:21.399Z cli-serve#1667636 report         medium (default)
+2026-10-21T04:10:21.399Z cli-serve#1667636 
+2026-10-21T04:10:21.399Z cli-serve#1667636 === Available capabilities ===
+2026-10-21T04:10:21.399Z cli-serve#1667636   The skills and resources that can be requested when needed.
+2026-10-21T04:10:21.399Z cli-serve#1667636 skills        8 available · 0 preloaded
+2026-10-21T04:10:21.399Z cli-serve#1667636 resources     4 available
+2026-10-21T04:10:21.399Z cli-serve#1667636 
+2026-10-21T04:10:21.399Z cli-serve#1667636 === Context cost per request ===
+2026-10-21T04:10:21.399Z cli-serve#1667636   The schema tokens sent to the model for the visible tool surface.
+2026-10-21T04:10:21.399Z cli-serve#1667636 visible tools  ~1,858 tokens · 7.3 KiB of schemas
+2026-10-21T04:10:21.399Z cli-serve#1667636 full surface   ~13,614 tokens
+2026-10-21T04:10:21.399Z cli-serve#1667636 saved          ~11,756 tokens · 86.3%
+2026-10-21T04:10:21.399Z cli-serve#1667636 
+2026-10-21T04:10:21.399Z cli-serve#1667636 === Plugin loading ===
+2026-10-21T04:10:21.399Z cli-serve#1667636   Plugins loaded now and plugins waiting for their first use.
+2026-10-21T04:10:21.399Z cli-serve#1667636   loaded at startup (1): core
+2026-10-21T04:10:21.399Z cli-serve#1667636   lazy loaded on demand (0): none
+2026-10-21T04:10:21.399Z cli-serve#1667636 
+2026-10-21T04:10:21.399Z cli-serve#1667636 === Managed runtime ===
+2026-10-21T04:10:21.399Z cli-serve#1667636   Runtime policies for lazy activation, eviction, and MCP surface refreshes.
+2026-10-21T04:10:21.399Z cli-serve#1667636 lazy activation      enabled
+2026-10-21T04:10:21.399Z cli-serve#1667636 module loading       lazy
+2026-10-21T04:10:21.399Z cli-serve#1667636 internal routing     enabled
+2026-10-21T04:10:21.399Z cli-serve#1667636 idle eviction        5m
+2026-10-21T04:10:21.399Z cli-serve#1667636 max warm plugins     8
+2026-10-21T04:10:21.399Z cli-serve#1667636 list_changed needed  yes
+2026-10-21T04:10:21.399Z cli-serve#1667636 
+2026-10-21T04:10:22.919Z cli-serve#1667780 --- server started (cli-serve) ---
+2026-10-21T04:10:22.920Z cli-serve#1667780 [delendai] work refs will be named `unknown-agent` — no model or agent is declared here.
+2026-10-21T04:10:22.920Z cli-serve#1667780 [delendai]       fix: set DELENDAI_AGENT_ID to the exact model doing the work (e.g. claude-opus-5).
+2026-10-21T04:10:23.221Z cli-serve#1667780 [delendai] work doctor: 1 of 12 workflow invariant(s) do not hold — run `delendai work doctor`
+2026-10-21T04:10:23.221Z cli-serve#1667780 [delendai]   ✗ checkout-clean: 1 path(s): ?? .envrc
+2026-10-21T04:10:23.221Z cli-serve#1667780 [delendai]       fix: git restore --staged --worktree -- <path>
+2026-10-21T04:10:23.262Z cli-serve#1667780 === Server summary ===
+2026-10-21T04:10:23.262Z cli-serve#1667780   What is running, which surface is exposed, and how tools are loaded.
+2026-10-21T04:10:23.262Z cli-serve#1667780 [info] DelendAI ready
+2026-10-21T04:10:23.262Z cli-serve#1667780 version        0.1.0
+2026-10-21T04:10:23.262Z cli-serve#1667780 workspace      /home/toxic/estate/ranch/drover
+2026-10-21T04:10:23.262Z cli-serve#1667780 preset         custom
+2026-10-21T04:10:23.262Z cli-serve#1667780 surface        managed · lazy loading enabled
+2026-10-21T04:10:23.262Z cli-serve#1667780 tools          7 visible / 32 available
+2026-10-21T04:10:23.262Z cli-serve#1667780 plugins        0 configured · 0 loaded · 0 warm
+2026-10-21T04:10:23.262Z cli-serve#1667780   reason: managed by default at boot; the per-client mode is decided at MCP handshake from client capabilities (see stderr for the resolved reason)
+2026-10-21T04:10:23.262Z cli-serve#1667780 report         medium (default)
+2026-10-21T04:10:23.262Z cli-serve#1667780 
+2026-10-21T04:10:23.262Z cli-serve#1667780 === Available capabilities ===
+2026-10-21T04:10:23.262Z cli-serve#1667780   The skills and resources that can be requested when needed.
+2026-10-21T04:10:23.262Z cli-serve#1667780 skills        8 available · 0 preloaded
+2026-10-21T04:10:23.262Z cli-serve#1667780 resources     4 available
+2026-10-21T04:10:23.262Z cli-serve#1667780 
+2026-10-21T04:10:23.262Z cli-serve#1667780 === Context cost per request ===
+2026-10-21T04:10:23.262Z cli-serve#1667780   The schema tokens sent to the model for the visible tool surface.
+2026-10-21T04:10:23.262Z cli-serve#1667780 visible tools  ~1,858 tokens · 7.3 KiB of schemas
+2026-10-21T04:10:23.262Z cli-serve#1667780 full surface   ~13,614 tokens
+2026-10-21T04:10:23.262Z cli-serve#1667780 saved          ~11,756 tokens · 86.3%
+2026-10-21T04:10:23.262Z cli-serve#1667780 
+2026-10-21T04:10:23.262Z cli-serve#1667780 === Plugin loading ===
+2026-10-21T04:10:23.262Z cli-serve#1667780   Plugins loaded now and plugins waiting for their first use.
+2026-10-21T04:10:23.262Z cli-serve#1667780   loaded at startup (1): core
+2026-10-21T04:10:23.262Z cli-serve#1667780   lazy loaded on demand (0): none
+2026-10-21T04:10:23.262Z cli-serve#1667780 
+2026-10-21T04:10:23.262Z cli-serve#1667780 === Managed runtime ===
+2026-10-21T04:10:23.262Z cli-serve#1667780   Runtime policies for lazy activation, eviction, and MCP surface refreshes.
+2026-10-21T04:10:23.262Z cli-serve#1667780 lazy activation      enabled
+2026-10-21T04:10:23.262Z cli-serve#1667780 module loading       lazy
+2026-10-21T04:10:23.262Z cli-serve#1667780 internal routing     enabled
+2026-10-21T04:10:23.262Z cli-serve#1667780 idle eviction        5m
+2026-10-21T04:10:23.262Z cli-serve#1667780 max warm plugins     8
+2026-10-21T04:10:23.262Z cli-serve#1667780 list_changed needed  yes
+2026-10-21T04:10:23.262Z cli-serve#1667780 
+2026-10-21T04:10:35.113Z cli-serve#1669805 --- server started (cli-serve) ---
+2026-10-21T04:10:35.114Z cli-serve#1669805 [delendai] work refs will be named `unknown-agent` — no model or agent is declared here.
+2026-10-21T04:10:35.114Z cli-serve#1669805 [delendai]       fix: set DELENDAI_AGENT_ID to the exact model doing the work (e.g. claude-opus-5).
+2026-10-21T04:10:35.447Z cli-serve#1669805 [delendai] work doctor: 1 of 12 workflow invariant(s) do not hold — run `delendai work doctor`
+2026-10-21T04:10:35.447Z cli-serve#1669805 [delendai]   ✗ checkout-clean: 1 path(s): ?? .envrc
+2026-10-21T04:10:35.447Z cli-serve#1669805 [delendai]       fix: git restore --staged --worktree -- <path>
+2026-10-21T04:10:35.537Z cli-serve#1669805 === Server summary ===
+2026-10-21T04:10:35.537Z cli-serve#1669805   What is running, which surface is exposed, and how tools are loaded.
+2026-10-21T04:10:35.537Z cli-serve#1669805 [info] DelendAI ready
+2026-10-21T04:10:35.537Z cli-serve#1669805 version        0.1.0
+2026-10-21T04:10:35.537Z cli-serve#1669805 workspace      /home/toxic/estate/ranch/drover
+2026-10-21T04:10:35.537Z cli-serve#1669805 preset         custom
+2026-10-21T04:10:35.537Z cli-serve#1669805 surface        managed · lazy loading enabled
+2026-10-21T04:10:35.537Z cli-serve#1669805 tools          7 visible / 32 available
+2026-10-21T04:10:35.537Z cli-serve#1669805 plugins        0 configured · 0 loaded · 0 warm
+2026-10-21T04:10:35.537Z cli-serve#1669805   reason: managed by default at boot; the per-client mode is decided at MCP handshake from client capabilities (see stderr for the resolved reason)
+2026-10-21T04:10:35.537Z cli-serve#1669805 report         medium (default)
+2026-10-21T04:10:35.537Z cli-serve#1669805 
+2026-10-21T04:10:35.537Z cli-serve#1669805 === Available capabilities ===
+2026-10-21T04:10:35.537Z cli-serve#1669805   The skills and resources that can be requested when needed.
+2026-10-21T04:10:35.537Z cli-serve#1669805 skills        8 available · 0 preloaded
+2026-10-21T04:10:35.537Z cli-serve#1669805 resources     4 available
+2026-10-21T04:10:35.537Z cli-serve#1669805 
+2026-10-21T04:10:35.537Z cli-serve#1669805 === Context cost per request ===
+2026-10-21T04:10:35.537Z cli-serve#1669805   The schema tokens sent to the model for the visible tool surface.
+2026-10-21T04:10:35.537Z cli-serve#1669805 visible tools  ~1,858 tokens · 7.3 KiB of schemas
+2026-10-21T04:10:35.537Z cli-serve#1669805 full surface   ~13,614 tokens
+2026-10-21T04:10:35.537Z cli-serve#1669805 saved          ~11,756 tokens · 86.3%
+2026-10-21T04:10:35.537Z cli-serve#1669805 
+2026-10-21T04:10:35.537Z cli-serve#1669805 === Plugin loading ===
+2026-10-21T04:10:35.537Z cli-serve#1669805   Plugins loaded now and plugins waiting for their first use.
+2026-10-21T04:10:35.537Z cli-serve#1669805   loaded at startup (1): core
+2026-10-21T04:10:35.537Z cli-serve#1669805   lazy loaded on demand (0): none
+2026-10-21T04:10:35.537Z cli-serve#1669805 
+2026-10-21T04:10:35.537Z cli-serve#1669805 === Managed runtime ===
+2026-10-21T04:10:35.537Z cli-serve#1669805   Runtime policies for lazy activation, eviction, and MCP surface refreshes.
+2026-10-21T04:10:35.537Z cli-serve#1669805 lazy activation      enabled
+2026-10-21T04:10:35.537Z cli-serve#1669805 module loading       lazy
+2026-10-21T04:10:35.537Z cli-serve#1669805 internal routing     enabled
+2026-10-21T04:10:35.537Z cli-serve#1669805 idle eviction        5m
+2026-10-21T04:10:35.537Z cli-serve#1669805 max warm plugins     8
+2026-10-21T04:10:35.537Z cli-serve#1669805 list_changed needed  yes
+2026-10-21T04:10:35.537Z cli-serve#1669805 

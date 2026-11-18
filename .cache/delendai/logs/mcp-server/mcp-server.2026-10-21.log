@@ -1,0 +1,440 @@
+2026-10-21T04:10:46.602Z cli-serve#1675548 --- server started (cli-serve) ---
+2026-10-21T04:10:46.604Z cli-serve#1675548 [delendai] guard hooks /home/toxic/estate/ranch/drover/.git/hooks
+2026-10-21T04:10:46.604Z cli-serve#1675548 [delendai]   pre-commit: installed
+2026-10-21T04:10:46.604Z cli-serve#1675548 [delendai]   commit-msg: installed
+2026-10-21T04:10:46.604Z cli-serve#1675548 [delendai]   reference-transaction: installed
+2026-10-21T04:10:46.604Z cli-serve#1675548 [delendai]   pre-push: installed
+2026-10-21T04:10:46.604Z cli-serve#1675548 [delendai]   post-checkout: installed
+2026-10-21T04:10:46.604Z cli-serve#1675548 [delendai]   post-merge: installed
+2026-10-21T04:10:46.604Z cli-serve#1675548 [delendai] work refs will be named `unknown-agent` — no model or agent is declared here.
+2026-10-21T04:10:46.604Z cli-serve#1675548 [delendai]       fix: set DELENDAI_AGENT_ID to the exact model doing the work (e.g. claude-opus-5).
+2026-10-21T04:10:46.910Z cli-serve#1675548 [delendai] work doctor: 1 of 12 workflow invariant(s) do not hold — run `delendai work doctor`
+2026-10-21T04:10:46.910Z cli-serve#1675548 [delendai]   ✗ checkout-clean: 10 path(s): ?? .claude/, ?? .codex/, ?? .envrc, ?? .github/, ?? .mcp.json
+2026-10-21T04:10:46.910Z cli-serve#1675548 [delendai]       fix: git restore --staged --worktree -- <path>
+2026-10-21T04:10:47.006Z cli-serve#1675548 [delendai] error-reporting is ON: delendai bugs are reported automatically as de-duplicated issues on CartagoGit/delendai.
+2026-10-21T04:10:47.006Z cli-serve#1675548 [delendai] Only delendai-internal errors are sent (error type, delendai stack frames, versions) — never your code, file contents, paths, branch names, environment or project data.
+2026-10-21T04:10:47.006Z cli-serve#1675548 [delendai] To turn it off, set `plugins.error-reporting.options.enabled = false` in delendai.config.json.
+2026-10-21T04:10:47.012Z cli-serve#1675548 [delendai] No component commits finished slices: `commit-policy` is not persisting them (absent, or `commit.enabled` false / no slice trigger) and `proposals.persist.mode` is unset or "none".
+2026-10-21T04:10:47.012Z cli-serve#1675548 [delendai] Slices will complete and their work will stay uncommitted, so no proposal can produce the `shipped-in` SHA its closing gate requires. Either enable `plugins.commit-policy.options.commit` with a slice trigger, or set `plugins.proposals.options.persist.mode` to "commit" (or "commit-and-push"). If you commit by hand, this is expected.
+2026-10-21T04:10:47.226Z cli-serve#1675548 === Server summary ===
+2026-10-21T04:10:47.226Z cli-serve#1675548   What is running, which surface is exposed, and how tools are loaded.
+2026-10-21T04:10:47.226Z cli-serve#1675548 [info] DelendAI ready
+2026-10-21T04:10:47.226Z cli-serve#1675548 version        0.1.0
+2026-10-21T04:10:47.226Z cli-serve#1675548 workspace      /home/toxic/estate/ranch/drover
+2026-10-21T04:10:47.226Z cli-serve#1675548 preset         custom
+2026-10-21T04:10:47.226Z cli-serve#1675548 surface        managed · lazy loading enabled
+2026-10-21T04:10:47.226Z cli-serve#1675548 tools          7 visible / 232 available
+2026-10-21T04:10:47.226Z cli-serve#1675548 plugins        38 configured · 0 loaded · 0 warm
+2026-10-21T04:10:47.226Z cli-serve#1675548   reason: managed by default at boot; the per-client mode is decided at MCP handshake from client capabilities (see stderr for the resolved reason)
+2026-10-21T04:10:47.226Z cli-serve#1675548 report         medium (default)
+2026-10-21T04:10:47.226Z cli-serve#1675548 
+2026-10-21T04:10:47.226Z cli-serve#1675548 === Available capabilities ===
+2026-10-21T04:10:47.226Z cli-serve#1675548   The skills and resources that can be requested when needed.
+2026-10-21T04:10:47.226Z cli-serve#1675548 skills        8 available · 0 preloaded
+2026-10-21T04:10:47.226Z cli-serve#1675548 resources     12 available
+2026-10-21T04:10:47.226Z cli-serve#1675548 
+2026-10-21T04:10:47.226Z cli-serve#1675548 === Context cost per request ===
+2026-10-21T04:10:47.226Z cli-serve#1675548   The schema tokens sent to the model for the visible tool surface.
+2026-10-21T04:10:47.226Z cli-serve#1675548 visible tools  ~1,858 tokens · 7.3 KiB of schemas
+2026-10-21T04:10:47.226Z cli-serve#1675548 full surface   ~20,177 tokens
+2026-10-21T04:10:47.226Z cli-serve#1675548 saved          ~18,319 tokens · 90.8%
+2026-10-21T04:10:47.226Z cli-serve#1675548 
+2026-10-21T04:10:47.226Z cli-serve#1675548 === Plugin loading ===
+2026-10-21T04:10:47.226Z cli-serve#1675548   Plugins loaded now and plugins waiting for their first use.
+2026-10-21T04:10:47.226Z cli-serve#1675548   loaded at startup (1): core
+2026-10-21T04:10:47.226Z cli-serve#1675548   lazy loaded on demand (38): adaptive-optimizer, audit, auto-agent-selector, auto-plugin-selector, commit-policy, completion, container, conventions, context-for-change, deps, diagram, docs, env, forge, git, i18n, impact-analysis, project-health, quality-policy, link-check, logs, memory, notification, orchestrator-runner, agent-orchestrator, perf, proposals, project-kpis, quality, rules, search, security, status-marker, tech-debt, test-convention, test-policy, usage-tracking, error-reporting
+2026-10-21T04:10:47.226Z cli-serve#1675548 
+2026-10-21T04:10:47.226Z cli-serve#1675548 === Managed runtime ===
+2026-10-21T04:10:47.226Z cli-serve#1675548   Runtime policies for lazy activation, eviction, and MCP surface refreshes.
+2026-10-21T04:10:47.226Z cli-serve#1675548 lazy activation      enabled
+2026-10-21T04:10:47.226Z cli-serve#1675548 module loading       lazy
+2026-10-21T04:10:47.226Z cli-serve#1675548 internal routing     enabled
+2026-10-21T04:10:47.226Z cli-serve#1675548 idle eviction        5m
+2026-10-21T04:10:47.226Z cli-serve#1675548 max warm plugins     8
+2026-10-21T04:10:47.226Z cli-serve#1675548 list_changed needed  yes
+2026-10-21T04:10:47.226Z cli-serve#1675548 
+2026-10-21T04:10:48.747Z cli-serve#1675702 --- server started (cli-serve) ---
+2026-10-21T04:10:48.750Z cli-serve#1675702 [delendai] guard hooks /home/toxic/estate/ranch/drover/.git/hooks
+2026-10-21T04:10:48.750Z cli-serve#1675702 [delendai]   pre-commit: installed
+2026-10-21T04:10:48.750Z cli-serve#1675702 [delendai]   commit-msg: installed
+2026-10-21T04:10:48.750Z cli-serve#1675702 [delendai]   reference-transaction: installed
+2026-10-21T04:10:48.750Z cli-serve#1675702 [delendai]   pre-push: installed
+2026-10-21T04:10:48.750Z cli-serve#1675702 [delendai]   post-checkout: installed
+2026-10-21T04:10:48.750Z cli-serve#1675702 [delendai]   post-merge: installed
+2026-10-21T04:10:48.750Z cli-serve#1675702 [delendai] work refs will be named `unknown-agent` — no model or agent is declared here.
+2026-10-21T04:10:48.750Z cli-serve#1675702 [delendai]       fix: set DELENDAI_AGENT_ID to the exact model doing the work (e.g. claude-opus-5).
+2026-10-21T04:10:49.032Z cli-serve#1675702 [delendai] work doctor: 1 of 12 workflow invariant(s) do not hold — run `delendai work doctor`
+2026-10-21T04:10:49.032Z cli-serve#1675702 [delendai]   ✗ checkout-clean: 10 path(s): ?? .claude/, ?? .codex/, ?? .envrc, ?? .github/, ?? .mcp.json
+2026-10-21T04:10:49.032Z cli-serve#1675702 [delendai]       fix: git restore --staged --worktree -- <path>
+2026-10-21T04:10:49.127Z cli-serve#1675702 [delendai] No component commits finished slices: `commit-policy` is not persisting them (absent, or `commit.enabled` false / no slice trigger) and `proposals.persist.mode` is unset or "none".
+2026-10-21T04:10:49.127Z cli-serve#1675702 [delendai] Slices will complete and their work will stay uncommitted, so no proposal can produce the `shipped-in` SHA its closing gate requires. Either enable `plugins.commit-policy.options.commit` with a slice trigger, or set `plugins.proposals.options.persist.mode` to "commit" (or "commit-and-push"). If you commit by hand, this is expected.
+2026-10-21T04:10:49.130Z cli-serve#1675702 [delendai] error-reporting is ON: delendai bugs are reported automatically as de-duplicated issues on CartagoGit/delendai.
+2026-10-21T04:10:49.130Z cli-serve#1675702 [delendai] Only delendai-internal errors are sent (error type, delendai stack frames, versions) — never your code, file contents, paths, branch names, environment or project data.
+2026-10-21T04:10:49.130Z cli-serve#1675702 [delendai] To turn it off, set `plugins.error-reporting.options.enabled = false` in delendai.config.json.
+2026-10-21T04:10:49.180Z cli-serve#1675702 === Server summary ===
+2026-10-21T04:10:49.180Z cli-serve#1675702   What is running, which surface is exposed, and how tools are loaded.
+2026-10-21T04:10:49.180Z cli-serve#1675702 [info] DelendAI ready
+2026-10-21T04:10:49.180Z cli-serve#1675702 version        0.1.0
+2026-10-21T04:10:49.180Z cli-serve#1675702 workspace      /home/toxic/estate/ranch/drover
+2026-10-21T04:10:49.180Z cli-serve#1675702 preset         custom
+2026-10-21T04:10:49.180Z cli-serve#1675702 surface        managed · lazy loading enabled
+2026-10-21T04:10:49.180Z cli-serve#1675702 tools          7 visible / 232 available
+2026-10-21T04:10:49.180Z cli-serve#1675702 plugins        38 configured · 0 loaded · 0 warm
+2026-10-21T04:10:49.180Z cli-serve#1675702   reason: managed by default at boot; the per-client mode is decided at MCP handshake from client capabilities (see stderr for the resolved reason)
+2026-10-21T04:10:49.180Z cli-serve#1675702 report         medium (default)
+2026-10-21T04:10:49.180Z cli-serve#1675702 
+2026-10-21T04:10:49.180Z cli-serve#1675702 === Available capabilities ===
+2026-10-21T04:10:49.180Z cli-serve#1675702   The skills and resources that can be requested when needed.
+2026-10-21T04:10:49.180Z cli-serve#1675702 skills        8 available · 0 preloaded
+2026-10-21T04:10:49.180Z cli-serve#1675702 resources     12 available
+2026-10-21T04:10:49.180Z cli-serve#1675702 
+2026-10-21T04:10:49.180Z cli-serve#1675702 === Context cost per request ===
+2026-10-21T04:10:49.180Z cli-serve#1675702   The schema tokens sent to the model for the visible tool surface.
+2026-10-21T04:10:49.180Z cli-serve#1675702 visible tools  ~1,858 tokens · 7.3 KiB of schemas
+2026-10-21T04:10:49.180Z cli-serve#1675702 full surface   ~20,177 tokens
+2026-10-21T04:10:49.180Z cli-serve#1675702 saved          ~18,319 tokens · 90.8%
+2026-10-21T04:10:49.180Z cli-serve#1675702 
+2026-10-21T04:10:49.180Z cli-serve#1675702 === Plugin loading ===
+2026-10-21T04:10:49.180Z cli-serve#1675702   Plugins loaded now and plugins waiting for their first use.
+2026-10-21T04:10:49.180Z cli-serve#1675702   loaded at startup (1): core
+2026-10-21T04:10:49.180Z cli-serve#1675702   lazy loaded on demand (38): adaptive-optimizer, audit, auto-agent-selector, auto-plugin-selector, commit-policy, completion, container, conventions, context-for-change, deps, diagram, docs, env, forge, git, i18n, impact-analysis, project-health, quality-policy, link-check, logs, memory, notification, orchestrator-runner, agent-orchestrator, perf, proposals, project-kpis, quality, rules, search, security, status-marker, tech-debt, test-convention, test-policy, usage-tracking, error-reporting
+2026-10-21T04:10:49.180Z cli-serve#1675702 
+2026-10-21T04:10:49.180Z cli-serve#1675702 === Managed runtime ===
+2026-10-21T04:10:49.180Z cli-serve#1675702   Runtime policies for lazy activation, eviction, and MCP surface refreshes.
+2026-10-21T04:10:49.180Z cli-serve#1675702 lazy activation      enabled
+2026-10-21T04:10:49.180Z cli-serve#1675702 module loading       lazy
+2026-10-21T04:10:49.180Z cli-serve#1675702 internal routing     enabled
+2026-10-21T04:10:49.180Z cli-serve#1675702 idle eviction        5m
+2026-10-21T04:10:49.180Z cli-serve#1675702 max warm plugins     8
+2026-10-21T04:10:49.180Z cli-serve#1675702 list_changed needed  yes
+2026-10-21T04:10:49.180Z cli-serve#1675702 
+2026-10-21T04:10:51.758Z cli-serve#1675926 --- server started (cli-serve) ---
+2026-10-21T04:10:51.761Z cli-serve#1675926 [delendai] guard hooks /home/toxic/estate/ranch/drover/.git/hooks
+2026-10-21T04:10:51.761Z cli-serve#1675926 [delendai]   pre-commit: installed
+2026-10-21T04:10:51.761Z cli-serve#1675926 [delendai]   commit-msg: installed
+2026-10-21T04:10:51.761Z cli-serve#1675926 [delendai]   reference-transaction: installed
+2026-10-21T04:10:51.761Z cli-serve#1675926 [delendai]   pre-push: installed
+2026-10-21T04:10:51.761Z cli-serve#1675926 [delendai]   post-checkout: installed
+2026-10-21T04:10:51.761Z cli-serve#1675926 [delendai]   post-merge: installed
+2026-10-21T04:10:51.761Z cli-serve#1675926 [delendai] work refs will be named `unknown-agent` — no model or agent is declared here.
+2026-10-21T04:10:51.761Z cli-serve#1675926 [delendai]       fix: set DELENDAI_AGENT_ID to the exact model doing the work (e.g. claude-opus-5).
+2026-10-21T04:10:52.064Z cli-serve#1675926 [delendai] work doctor: 1 of 12 workflow invariant(s) do not hold — run `delendai work doctor`
+2026-10-21T04:10:52.064Z cli-serve#1675926 [delendai]   ✗ checkout-clean: 10 path(s): ?? .claude/, ?? .codex/, ?? .envrc, ?? .github/, ?? .mcp.json
+2026-10-21T04:10:52.064Z cli-serve#1675926 [delendai]       fix: git restore --staged --worktree -- <path>
+2026-10-21T04:10:52.150Z cli-serve#1675926 [delendai] error-reporting is ON: delendai bugs are reported automatically as de-duplicated issues on CartagoGit/delendai.
+2026-10-21T04:10:52.150Z cli-serve#1675926 [delendai] Only delendai-internal errors are sent (error type, delendai stack frames, versions) — never your code, file contents, paths, branch names, environment or project data.
+2026-10-21T04:10:52.150Z cli-serve#1675926 [delendai] To turn it off, set `plugins.error-reporting.options.enabled = false` in delendai.config.json.
+2026-10-21T04:10:52.156Z cli-serve#1675926 [delendai] No component commits finished slices: `commit-policy` is not persisting them (absent, or `commit.enabled` false / no slice trigger) and `proposals.persist.mode` is unset or "none".
+2026-10-21T04:10:52.156Z cli-serve#1675926 [delendai] Slices will complete and their work will stay uncommitted, so no proposal can produce the `shipped-in` SHA its closing gate requires. Either enable `plugins.commit-policy.options.commit` with a slice trigger, or set `plugins.proposals.options.persist.mode` to "commit" (or "commit-and-push"). If you commit by hand, this is expected.
+2026-10-21T04:10:52.202Z cli-serve#1675926 === Server summary ===
+2026-10-21T04:10:52.202Z cli-serve#1675926   What is running, which surface is exposed, and how tools are loaded.
+2026-10-21T04:10:52.202Z cli-serve#1675926 [info] DelendAI ready
+2026-10-21T04:10:52.202Z cli-serve#1675926 version        0.1.0
+2026-10-21T04:10:52.202Z cli-serve#1675926 workspace      /home/toxic/estate/ranch/drover
+2026-10-21T04:10:52.202Z cli-serve#1675926 preset         custom
+2026-10-21T04:10:52.202Z cli-serve#1675926 surface        managed · lazy loading enabled
+2026-10-21T04:10:52.202Z cli-serve#1675926 tools          7 visible / 232 available
+2026-10-21T04:10:52.202Z cli-serve#1675926 plugins        38 configured · 0 loaded · 0 warm
+2026-10-21T04:10:52.202Z cli-serve#1675926   reason: managed by default at boot; the per-client mode is decided at MCP handshake from client capabilities (see stderr for the resolved reason)
+2026-10-21T04:10:52.202Z cli-serve#1675926 report         medium (default)
+2026-10-21T04:10:52.202Z cli-serve#1675926 
+2026-10-21T04:10:52.202Z cli-serve#1675926 === Available capabilities ===
+2026-10-21T04:10:52.202Z cli-serve#1675926   The skills and resources that can be requested when needed.
+2026-10-21T04:10:52.202Z cli-serve#1675926 skills        8 available · 0 preloaded
+2026-10-21T04:10:52.202Z cli-serve#1675926 resources     12 available
+2026-10-21T04:10:52.202Z cli-serve#1675926 
+2026-10-21T04:10:52.202Z cli-serve#1675926 === Context cost per request ===
+2026-10-21T04:10:52.202Z cli-serve#1675926   The schema tokens sent to the model for the visible tool surface.
+2026-10-21T04:10:52.202Z cli-serve#1675926 visible tools  ~1,858 tokens · 7.3 KiB of schemas
+2026-10-21T04:10:52.202Z cli-serve#1675926 full surface   ~20,177 tokens
+2026-10-21T04:10:52.202Z cli-serve#1675926 saved          ~18,319 tokens · 90.8%
+2026-10-21T04:10:52.202Z cli-serve#1675926 
+2026-10-21T04:10:52.202Z cli-serve#1675926 === Plugin loading ===
+2026-10-21T04:10:52.202Z cli-serve#1675926   Plugins loaded now and plugins waiting for their first use.
+2026-10-21T04:10:52.202Z cli-serve#1675926   loaded at startup (1): core
+2026-10-21T04:10:52.202Z cli-serve#1675926   lazy loaded on demand (38): adaptive-optimizer, audit, auto-agent-selector, auto-plugin-selector, commit-policy, completion, container, conventions, context-for-change, deps, diagram, docs, env, forge, git, i18n, impact-analysis, project-health, quality-policy, link-check, logs, memory, notification, orchestrator-runner, agent-orchestrator, perf, proposals, project-kpis, quality, rules, search, security, status-marker, tech-debt, test-convention, test-policy, usage-tracking, error-reporting
+2026-10-21T04:10:52.202Z cli-serve#1675926 
+2026-10-21T04:10:52.202Z cli-serve#1675926 === Managed runtime ===
+2026-10-21T04:10:52.202Z cli-serve#1675926   Runtime policies for lazy activation, eviction, and MCP surface refreshes.
+2026-10-21T04:10:52.202Z cli-serve#1675926 lazy activation      enabled
+2026-10-21T04:10:52.202Z cli-serve#1675926 module loading       lazy
+2026-10-21T04:10:52.202Z cli-serve#1675926 internal routing     enabled
+2026-10-21T04:10:52.202Z cli-serve#1675926 idle eviction        5m
+2026-10-21T04:10:52.202Z cli-serve#1675926 max warm plugins     8
+2026-10-21T04:10:52.202Z cli-serve#1675926 list_changed needed  yes
+2026-10-21T04:10:52.202Z cli-serve#1675926 
+2026-10-21T04:11:17.530Z cli-serve#1684933 --- server started (cli-serve) ---
+2026-10-21T04:11:17.532Z cli-serve#1684933 [delendai] guard hooks /home/toxic/estate/ranch/drover/.git/hooks
+2026-10-21T04:11:17.532Z cli-serve#1684933 [delendai]   pre-commit: installed
+2026-10-21T04:11:17.532Z cli-serve#1684933 [delendai]   commit-msg: installed
+2026-10-21T04:11:17.532Z cli-serve#1684933 [delendai]   reference-transaction: installed
+2026-10-21T04:11:17.532Z cli-serve#1684933 [delendai]   pre-push: installed
+2026-10-21T04:11:17.532Z cli-serve#1684933 [delendai]   post-checkout: installed
+2026-10-21T04:11:17.532Z cli-serve#1684933 [delendai]   post-merge: installed
+2026-10-21T04:11:17.532Z cli-serve#1684933 [delendai] work refs will be named `unknown-agent` — no model or agent is declared here.
+2026-10-21T04:11:17.532Z cli-serve#1684933 [delendai]       fix: set DELENDAI_AGENT_ID to the exact model doing the work (e.g. claude-opus-5).
+2026-10-21T04:11:17.841Z cli-serve#1684933 [delendai] work doctor: 1 of 12 workflow invariant(s) do not hold — run `delendai work doctor`
+2026-10-21T04:11:17.841Z cli-serve#1684933 [delendai]   ✗ checkout-clean: 10 path(s): ?? .claude/, ?? .codex/, ?? .envrc, ?? .github/, ?? .mcp.json
+2026-10-21T04:11:17.841Z cli-serve#1684933 [delendai]       fix: git restore --staged --worktree -- <path>
+2026-10-21T04:11:17.942Z cli-serve#1684933 [delendai] error-reporting is ON: delendai bugs are reported automatically as de-duplicated issues on CartagoGit/delendai.
+2026-10-21T04:11:17.942Z cli-serve#1684933 [delendai] Only delendai-internal errors are sent (error type, delendai stack frames, versions) — never your code, file contents, paths, branch names, environment or project data.
+2026-10-21T04:11:17.942Z cli-serve#1684933 [delendai] To turn it off, set `plugins.error-reporting.options.enabled = false` in delendai.config.json.
+2026-10-21T04:11:17.948Z cli-serve#1684933 [delendai] No component commits finished slices: `commit-policy` is not persisting them (absent, or `commit.enabled` false / no slice trigger) and `proposals.persist.mode` is unset or "none".
+2026-10-21T04:11:17.948Z cli-serve#1684933 [delendai] Slices will complete and their work will stay uncommitted, so no proposal can produce the `shipped-in` SHA its closing gate requires. Either enable `plugins.commit-policy.options.commit` with a slice trigger, or set `plugins.proposals.options.persist.mode` to "commit" (or "commit-and-push"). If you commit by hand, this is expected.
+2026-10-21T04:11:17.999Z cli-serve#1684933 === Server summary ===
+2026-10-21T04:11:17.999Z cli-serve#1684933   What is running, which surface is exposed, and how tools are loaded.
+2026-10-21T04:11:17.999Z cli-serve#1684933 [info] DelendAI ready
+2026-10-21T04:11:17.999Z cli-serve#1684933 version        0.1.0
+2026-10-21T04:11:17.999Z cli-serve#1684933 workspace      /home/toxic/estate/ranch/drover
+2026-10-21T04:11:17.999Z cli-serve#1684933 preset         custom
+2026-10-21T04:11:17.999Z cli-serve#1684933 surface        managed · lazy loading enabled
+2026-10-21T04:11:17.999Z cli-serve#1684933 tools          7 visible / 232 available
+2026-10-21T04:11:17.999Z cli-serve#1684933 plugins        38 configured · 0 loaded · 0 warm
+2026-10-21T04:11:17.999Z cli-serve#1684933   reason: managed by default at boot; the per-client mode is decided at MCP handshake from client capabilities (see stderr for the resolved reason)
+2026-10-21T04:11:17.999Z cli-serve#1684933 report         medium (default)
+2026-10-21T04:11:17.999Z cli-serve#1684933 
+2026-10-21T04:11:17.999Z cli-serve#1684933 === Available capabilities ===
+2026-10-21T04:11:17.999Z cli-serve#1684933   The skills and resources that can be requested when needed.
+2026-10-21T04:11:17.999Z cli-serve#1684933 skills        8 available · 0 preloaded
+2026-10-21T04:11:17.999Z cli-serve#1684933 resources     12 available
+2026-10-21T04:11:17.999Z cli-serve#1684933 
+2026-10-21T04:11:17.999Z cli-serve#1684933 === Context cost per request ===
+2026-10-21T04:11:17.999Z cli-serve#1684933   The schema tokens sent to the model for the visible tool surface.
+2026-10-21T04:11:17.999Z cli-serve#1684933 visible tools  ~1,858 tokens · 7.3 KiB of schemas
+2026-10-21T04:11:17.999Z cli-serve#1684933 full surface   ~20,177 tokens
+2026-10-21T04:11:17.999Z cli-serve#1684933 saved          ~18,319 tokens · 90.8%
+2026-10-21T04:11:17.999Z cli-serve#1684933 
+2026-10-21T04:11:17.999Z cli-serve#1684933 === Plugin loading ===
+2026-10-21T04:11:17.999Z cli-serve#1684933   Plugins loaded now and plugins waiting for their first use.
+2026-10-21T04:11:17.999Z cli-serve#1684933   loaded at startup (1): core
+2026-10-21T04:11:17.999Z cli-serve#1684933   lazy loaded on demand (38): adaptive-optimizer, audit, auto-agent-selector, auto-plugin-selector, commit-policy, completion, container, conventions, context-for-change, deps, diagram, docs, env, forge, git, i18n, impact-analysis, project-health, quality-policy, link-check, logs, memory, notification, orchestrator-runner, agent-orchestrator, perf, proposals, project-kpis, quality, rules, search, security, status-marker, tech-debt, test-convention, test-policy, usage-tracking, error-reporting
+2026-10-21T04:11:17.999Z cli-serve#1684933 
+2026-10-21T04:11:17.999Z cli-serve#1684933 === Managed runtime ===
+2026-10-21T04:11:17.999Z cli-serve#1684933   Runtime policies for lazy activation, eviction, and MCP surface refreshes.
+2026-10-21T04:11:17.999Z cli-serve#1684933 lazy activation      enabled
+2026-10-21T04:11:17.999Z cli-serve#1684933 module loading       lazy
+2026-10-21T04:11:17.999Z cli-serve#1684933 internal routing     enabled
+2026-10-21T04:11:17.999Z cli-serve#1684933 idle eviction        5m
+2026-10-21T04:11:17.999Z cli-serve#1684933 max warm plugins     8
+2026-10-21T04:11:17.999Z cli-serve#1684933 list_changed needed  yes
+2026-10-21T04:11:17.999Z cli-serve#1684933 
+2026-10-21T04:11:35.988Z cli-serve#1696995 --- server started (cli-serve) ---
+2026-10-21T04:11:35.992Z cli-serve#1696995 [delendai] guard hooks /home/toxic/estate/ranch/drover/.git/hooks
+2026-10-21T04:11:35.992Z cli-serve#1696995 [delendai]   pre-commit: installed
+2026-10-21T04:11:35.992Z cli-serve#1696995 [delendai]   commit-msg: installed
+2026-10-21T04:11:35.992Z cli-serve#1696995 [delendai]   reference-transaction: installed
+2026-10-21T04:11:35.992Z cli-serve#1696995 [delendai]   pre-push: installed
+2026-10-21T04:11:35.992Z cli-serve#1696995 [delendai]   post-checkout: installed
+2026-10-21T04:11:35.992Z cli-serve#1696995 [delendai]   post-merge: installed
+2026-10-21T04:11:35.992Z cli-serve#1696995 [delendai] work refs will be named `unknown-agent` — no model or agent is declared here.
+2026-10-21T04:11:35.992Z cli-serve#1696995 [delendai]       fix: set DELENDAI_AGENT_ID to the exact model doing the work (e.g. claude-opus-5).
+2026-10-21T04:11:36.332Z cli-serve#1696995 [delendai] work doctor: 1 of 12 workflow invariant(s) do not hold — run `delendai work doctor`
+2026-10-21T04:11:36.332Z cli-serve#1696995 [delendai]   ✗ checkout-clean: 10 path(s): ?? .claude/, ?? .codex/, ?? .envrc, ?? .github/, ?? .mcp.json
+2026-10-21T04:11:36.332Z cli-serve#1696995 [delendai]       fix: git restore --staged --worktree -- <path>
+2026-10-21T04:11:36.494Z cli-serve#1696995 [delendai] No component commits finished slices: `commit-policy` is not persisting them (absent, or `commit.enabled` false / no slice trigger) and `proposals.persist.mode` is unset or "none".
+2026-10-21T04:11:36.494Z cli-serve#1696995 [delendai] Slices will complete and their work will stay uncommitted, so no proposal can produce the `shipped-in` SHA its closing gate requires. Either enable `plugins.commit-policy.options.commit` with a slice trigger, or set `plugins.proposals.options.persist.mode` to "commit" (or "commit-and-push"). If you commit by hand, this is expected.
+2026-10-21T04:11:36.500Z cli-serve#1696995 [delendai] error-reporting is ON: delendai bugs are reported automatically as de-duplicated issues on CartagoGit/delendai.
+2026-10-21T04:11:36.500Z cli-serve#1696995 [delendai] Only delendai-internal errors are sent (error type, delendai stack frames, versions) — never your code, file contents, paths, branch names, environment or project data.
+2026-10-21T04:11:36.500Z cli-serve#1696995 [delendai] To turn it off, set `plugins.error-reporting.options.enabled = false` in delendai.config.json.
+2026-10-21T04:11:36.569Z cli-serve#1696995 === Server summary ===
+2026-10-21T04:11:36.569Z cli-serve#1696995   What is running, which surface is exposed, and how tools are loaded.
+2026-10-21T04:11:36.569Z cli-serve#1696995 [info] DelendAI ready
+2026-10-21T04:11:36.569Z cli-serve#1696995 version        0.1.0
+2026-10-21T04:11:36.569Z cli-serve#1696995 workspace      /home/toxic/estate/ranch/drover
+2026-10-21T04:11:36.569Z cli-serve#1696995 preset         custom
+2026-10-21T04:11:36.569Z cli-serve#1696995 surface        managed · lazy loading enabled
+2026-10-21T04:11:36.569Z cli-serve#1696995 tools          7 visible / 232 available
+2026-10-21T04:11:36.569Z cli-serve#1696995 plugins        38 configured · 0 loaded · 0 warm
+2026-10-21T04:11:36.569Z cli-serve#1696995   reason: managed by default at boot; the per-client mode is decided at MCP handshake from client capabilities (see stderr for the resolved reason)
+2026-10-21T04:11:36.569Z cli-serve#1696995 report         medium (default)
+2026-10-21T04:11:36.569Z cli-serve#1696995 
+2026-10-21T04:11:36.569Z cli-serve#1696995 === Available capabilities ===
+2026-10-21T04:11:36.569Z cli-serve#1696995   The skills and resources that can be requested when needed.
+2026-10-21T04:11:36.569Z cli-serve#1696995 skills        8 available · 0 preloaded
+2026-10-21T04:11:36.569Z cli-serve#1696995 resources     12 available
+2026-10-21T04:11:36.569Z cli-serve#1696995 
+2026-10-21T04:11:36.569Z cli-serve#1696995 === Context cost per request ===
+2026-10-21T04:11:36.569Z cli-serve#1696995   The schema tokens sent to the model for the visible tool surface.
+2026-10-21T04:11:36.569Z cli-serve#1696995 visible tools  ~1,858 tokens · 7.3 KiB of schemas
+2026-10-21T04:11:36.569Z cli-serve#1696995 full surface   ~20,177 tokens
+2026-10-21T04:11:36.569Z cli-serve#1696995 saved          ~18,319 tokens · 90.8%
+2026-10-21T04:11:36.569Z cli-serve#1696995 
+2026-10-21T04:11:36.569Z cli-serve#1696995 === Plugin loading ===
+2026-10-21T04:11:36.569Z cli-serve#1696995   Plugins loaded now and plugins waiting for their first use.
+2026-10-21T04:11:36.569Z cli-serve#1696995   loaded at startup (1): core
+2026-10-21T04:11:36.569Z cli-serve#1696995   lazy loaded on demand (38): adaptive-optimizer, audit, auto-agent-selector, auto-plugin-selector, commit-policy, completion, container, conventions, context-for-change, deps, diagram, docs, env, forge, git, i18n, impact-analysis, project-health, quality-policy, link-check, logs, memory, notification, orchestrator-runner, agent-orchestrator, perf, proposals, project-kpis, quality, rules, search, security, status-marker, tech-debt, test-convention, test-policy, usage-tracking, error-reporting
+2026-10-21T04:11:36.569Z cli-serve#1696995 
+2026-10-21T04:11:36.569Z cli-serve#1696995 === Managed runtime ===
+2026-10-21T04:11:36.569Z cli-serve#1696995   Runtime policies for lazy activation, eviction, and MCP surface refreshes.
+2026-10-21T04:11:36.569Z cli-serve#1696995 lazy activation      enabled
+2026-10-21T04:11:36.569Z cli-serve#1696995 module loading       lazy
+2026-10-21T04:11:36.569Z cli-serve#1696995 internal routing     enabled
+2026-10-21T04:11:36.569Z cli-serve#1696995 idle eviction        5m
+2026-10-21T04:11:36.569Z cli-serve#1696995 max warm plugins     8
+2026-10-21T04:11:36.569Z cli-serve#1696995 list_changed needed  yes
+2026-10-21T04:11:36.569Z cli-serve#1696995 
+2026-10-21T07:46:57.678Z cli-serve#55744 --- server started (cli-serve) ---
+2026-10-21T07:46:57.680Z cli-serve#55744 [delendai] guard hooks /home/toxic/estate/ranch/drover/.git/hooks
+2026-10-21T07:46:57.680Z cli-serve#55744 [delendai]   pre-commit: installed
+2026-10-21T07:46:57.680Z cli-serve#55744 [delendai]   commit-msg: installed
+2026-10-21T07:46:57.680Z cli-serve#55744 [delendai]   reference-transaction: installed
+2026-10-21T07:46:57.680Z cli-serve#55744 [delendai]   pre-push: installed
+2026-10-21T07:46:57.680Z cli-serve#55744 [delendai]   post-checkout: installed
+2026-10-21T07:46:57.680Z cli-serve#55744 [delendai]   post-merge: installed
+2026-10-21T07:46:57.680Z cli-serve#55744 [delendai] work refs will be named `unknown-agent` — no model or agent is declared here.
+2026-10-21T07:46:57.680Z cli-serve#55744 [delendai]       fix: set DELENDAI_AGENT_ID to the exact model doing the work (e.g. claude-opus-5).
+2026-10-21T07:46:57.983Z cli-serve#55744 [delendai] work doctor: 1 of 12 workflow invariant(s) do not hold — run `delendai work doctor`
+2026-10-21T07:46:57.983Z cli-serve#55744 [delendai]   ✗ checkout-clean: 12 path(s): M package.json, M  tsconfig.json, ?? .claude/, ?? .codex/, ?? .envrc
+2026-10-21T07:46:57.983Z cli-serve#55744 [delendai]       fix: git restore --staged --worktree -- <path>
+2026-10-21T07:46:58.103Z cli-serve#55744 [delendai] No component commits finished slices: `commit-policy` is not persisting them (absent, or `commit.enabled` false / no slice trigger) and `proposals.persist.mode` is unset or "none".
+2026-10-21T07:46:58.103Z cli-serve#55744 [delendai] Slices will complete and their work will stay uncommitted, so no proposal can produce the `shipped-in` SHA its closing gate requires. Either enable `plugins.commit-policy.options.commit` with a slice trigger, or set `plugins.proposals.options.persist.mode` to "commit" (or "commit-and-push"). If you commit by hand, this is expected.
+2026-10-21T07:46:58.106Z cli-serve#55744 [delendai] error-reporting is ON: delendai bugs are reported automatically as de-duplicated issues on CartagoGit/delendai.
+2026-10-21T07:46:58.106Z cli-serve#55744 [delendai] Only delendai-internal errors are sent (error type, delendai stack frames, versions) — never your code, file contents, paths, branch names, environment or project data.
+2026-10-21T07:46:58.106Z cli-serve#55744 [delendai] To turn it off, set `plugins.error-reporting.options.enabled = false` in delendai.config.json.
+2026-10-21T07:46:58.153Z cli-serve#55744 === Server summary ===
+2026-10-21T07:46:58.153Z cli-serve#55744   What is running, which surface is exposed, and how tools are loaded.
+2026-10-21T07:46:58.153Z cli-serve#55744 [info] DelendAI ready
+2026-10-21T07:46:58.153Z cli-serve#55744 version        0.1.0
+2026-10-21T07:46:58.153Z cli-serve#55744 workspace      /home/toxic/estate/ranch/drover
+2026-10-21T07:46:58.153Z cli-serve#55744 preset         custom
+2026-10-21T07:46:58.153Z cli-serve#55744 surface        managed · lazy loading enabled
+2026-10-21T07:46:58.153Z cli-serve#55744 tools          7 visible / 232 available
+2026-10-21T07:46:58.153Z cli-serve#55744 plugins        38 configured · 0 loaded · 0 warm
+2026-10-21T07:46:58.153Z cli-serve#55744   reason: managed by default at boot; the per-client mode is decided at MCP handshake from client capabilities (see stderr for the resolved reason)
+2026-10-21T07:46:58.153Z cli-serve#55744 report         medium (default)
+2026-10-21T07:46:58.153Z cli-serve#55744 
+2026-10-21T07:46:58.153Z cli-serve#55744 === Available capabilities ===
+2026-10-21T07:46:58.153Z cli-serve#55744   The skills and resources that can be requested when needed.
+2026-10-21T07:46:58.153Z cli-serve#55744 skills        8 available · 0 preloaded
+2026-10-21T07:46:58.153Z cli-serve#55744 resources     12 available
+2026-10-21T07:46:58.153Z cli-serve#55744 
+2026-10-21T07:46:58.153Z cli-serve#55744 === Context cost per request ===
+2026-10-21T07:46:58.153Z cli-serve#55744   The schema tokens sent to the model for the visible tool surface.
+2026-10-21T07:46:58.153Z cli-serve#55744 visible tools  ~1,858 tokens · 7.3 KiB of schemas
+2026-10-21T07:46:58.153Z cli-serve#55744 full surface   ~20,177 tokens
+2026-10-21T07:46:58.153Z cli-serve#55744 saved          ~18,319 tokens · 90.8%
+2026-10-21T07:46:58.153Z cli-serve#55744 
+2026-10-21T07:46:58.153Z cli-serve#55744 === Plugin loading ===
+2026-10-21T07:46:58.153Z cli-serve#55744   Plugins loaded now and plugins waiting for their first use.
+2026-10-21T07:46:58.153Z cli-serve#55744   loaded at startup (1): core
+2026-10-21T07:46:58.153Z cli-serve#55744   lazy loaded on demand (38): adaptive-optimizer, audit, auto-agent-selector, auto-plugin-selector, commit-policy, completion, container, conventions, context-for-change, deps, diagram, docs, env, forge, git, i18n, impact-analysis, project-health, quality-policy, link-check, logs, memory, notification, orchestrator-runner, agent-orchestrator, perf, proposals, project-kpis, quality, rules, search, security, status-marker, tech-debt, test-convention, test-policy, usage-tracking, error-reporting
+2026-10-21T07:46:58.153Z cli-serve#55744 
+2026-10-21T07:46:58.153Z cli-serve#55744 === Managed runtime ===
+2026-10-21T07:46:58.153Z cli-serve#55744   Runtime policies for lazy activation, eviction, and MCP surface refreshes.
+2026-10-21T07:46:58.153Z cli-serve#55744 lazy activation      enabled
+2026-10-21T07:46:58.153Z cli-serve#55744 module loading       lazy
+2026-10-21T07:46:58.153Z cli-serve#55744 internal routing     enabled
+2026-10-21T07:46:58.153Z cli-serve#55744 idle eviction        5m
+2026-10-21T07:46:58.153Z cli-serve#55744 max warm plugins     8
+2026-10-21T07:46:58.153Z cli-serve#55744 list_changed needed  yes
+2026-10-21T07:46:58.153Z cli-serve#55744 
+2026-10-21T07:47:00.996Z cli-serve#56696 --- server started (cli-serve) ---
+2026-10-21T07:47:00.997Z cli-serve#56696 [delendai] guard hooks /home/toxic/estate/ranch/drover/.git/hooks
+2026-10-21T07:47:00.997Z cli-serve#56696 [delendai]   pre-commit: installed
+2026-10-21T07:47:00.997Z cli-serve#56696 [delendai]   commit-msg: installed
+2026-10-21T07:47:00.997Z cli-serve#56696 [delendai]   reference-transaction: installed
+2026-10-21T07:47:00.997Z cli-serve#56696 [delendai]   pre-push: installed
+2026-10-21T07:47:00.997Z cli-serve#56696 [delendai]   post-checkout: installed
+2026-10-21T07:47:00.997Z cli-serve#56696 [delendai]   post-merge: installed
+2026-10-21T07:47:00.998Z cli-serve#56696 [delendai] work refs will be named `unknown-agent` — no model or agent is declared here.
+2026-10-21T07:47:00.998Z cli-serve#56696 [delendai]       fix: set DELENDAI_AGENT_ID to the exact model doing the work (e.g. claude-opus-5).
+2026-10-21T07:47:01.302Z cli-serve#56696 [delendai] work doctor: 1 of 12 workflow invariant(s) do not hold — run `delendai work doctor`
+2026-10-21T07:47:01.302Z cli-serve#56696 [delendai]   ✗ checkout-clean: 12 path(s): M package.json, M  tsconfig.json, ?? .claude/, ?? .codex/, ?? .envrc
+2026-10-21T07:47:01.302Z cli-serve#56696 [delendai]       fix: git restore --staged --worktree -- <path>
+2026-10-21T07:47:01.380Z cli-serve#56696 [delendai] No component commits finished slices: `commit-policy` is not persisting them (absent, or `commit.enabled` false / no slice trigger) and `proposals.persist.mode` is unset or "none".
+2026-10-21T07:47:01.380Z cli-serve#56696 [delendai] Slices will complete and their work will stay uncommitted, so no proposal can produce the `shipped-in` SHA its closing gate requires. Either enable `plugins.commit-policy.options.commit` with a slice trigger, or set `plugins.proposals.options.persist.mode` to "commit" (or "commit-and-push"). If you commit by hand, this is expected.
+2026-10-21T07:47:01.383Z cli-serve#56696 [delendai] error-reporting is ON: delendai bugs are reported automatically as de-duplicated issues on CartagoGit/delendai.
+2026-10-21T07:47:01.383Z cli-serve#56696 [delendai] Only delendai-internal errors are sent (error type, delendai stack frames, versions) — never your code, file contents, paths, branch names, environment or project data.
+2026-10-21T07:47:01.383Z cli-serve#56696 [delendai] To turn it off, set `plugins.error-reporting.options.enabled = false` in delendai.config.json.
+2026-10-21T07:47:01.426Z cli-serve#56696 === Server summary ===
+2026-10-21T07:47:01.426Z cli-serve#56696   What is running, which surface is exposed, and how tools are loaded.
+2026-10-21T07:47:01.426Z cli-serve#56696 [info] DelendAI ready
+2026-10-21T07:47:01.426Z cli-serve#56696 version        0.1.0
+2026-10-21T07:47:01.426Z cli-serve#56696 workspace      /home/toxic/estate/ranch/drover
+2026-10-21T07:47:01.426Z cli-serve#56696 preset         custom
+2026-10-21T07:47:01.426Z cli-serve#56696 surface        managed · lazy loading enabled
+2026-10-21T07:47:01.426Z cli-serve#56696 tools          7 visible / 232 available
+2026-10-21T07:47:01.426Z cli-serve#56696 plugins        38 configured · 0 loaded · 0 warm
+2026-10-21T07:47:01.426Z cli-serve#56696   reason: managed by default at boot; the per-client mode is decided at MCP handshake from client capabilities (see stderr for the resolved reason)
+2026-10-21T07:47:01.426Z cli-serve#56696 report         medium (default)
+2026-10-21T07:47:01.426Z cli-serve#56696 
+2026-10-21T07:47:01.426Z cli-serve#56696 === Available capabilities ===
+2026-10-21T07:47:01.426Z cli-serve#56696   The skills and resources that can be requested when needed.
+2026-10-21T07:47:01.426Z cli-serve#56696 skills        8 available · 0 preloaded
+2026-10-21T07:47:01.426Z cli-serve#56696 resources     12 available
+2026-10-21T07:47:01.426Z cli-serve#56696 
+2026-10-21T07:47:01.426Z cli-serve#56696 === Context cost per request ===
+2026-10-21T07:47:01.426Z cli-serve#56696   The schema tokens sent to the model for the visible tool surface.
+2026-10-21T07:47:01.426Z cli-serve#56696 visible tools  ~1,858 tokens · 7.3 KiB of schemas
+2026-10-21T07:47:01.426Z cli-serve#56696 full surface   ~20,177 tokens
+2026-10-21T07:47:01.426Z cli-serve#56696 saved          ~18,319 tokens · 90.8%
+2026-10-21T07:47:01.426Z cli-serve#56696 
+2026-10-21T07:47:01.426Z cli-serve#56696 === Plugin loading ===
+2026-10-21T07:47:01.426Z cli-serve#56696   Plugins loaded now and plugins waiting for their first use.
+2026-10-21T07:47:01.426Z cli-serve#56696   loaded at startup (1): core
+2026-10-21T07:47:01.426Z cli-serve#56696   lazy loaded on demand (38): adaptive-optimizer, audit, auto-agent-selector, auto-plugin-selector, commit-policy, completion, container, conventions, context-for-change, deps, diagram, docs, env, forge, git, i18n, impact-analysis, project-health, quality-policy, link-check, logs, memory, notification, orchestrator-runner, agent-orchestrator, perf, proposals, project-kpis, quality, rules, search, security, status-marker, tech-debt, test-convention, test-policy, usage-tracking, error-reporting
+2026-10-21T07:47:01.426Z cli-serve#56696 
+2026-10-21T07:47:01.426Z cli-serve#56696 === Managed runtime ===
+2026-10-21T07:47:01.426Z cli-serve#56696   Runtime policies for lazy activation, eviction, and MCP surface refreshes.
+2026-10-21T07:47:01.426Z cli-serve#56696 lazy activation      enabled
+2026-10-21T07:47:01.426Z cli-serve#56696 module loading       lazy
+2026-10-21T07:47:01.426Z cli-serve#56696 internal routing     enabled
+2026-10-21T07:47:01.426Z cli-serve#56696 idle eviction        5m
+2026-10-21T07:47:01.426Z cli-serve#56696 max warm plugins     8
+2026-10-21T07:47:01.426Z cli-serve#56696 list_changed needed  yes
+2026-10-21T07:47:01.426Z cli-serve#56696 
+2026-10-21T07:47:04.512Z cli-serve#57004 --- server started (cli-serve) ---
+2026-10-21T07:47:04.514Z cli-serve#57004 [delendai] guard hooks /home/toxic/estate/ranch/drover/.git/hooks
+2026-10-21T07:47:04.514Z cli-serve#57004 [delendai]   pre-commit: installed
+2026-10-21T07:47:04.514Z cli-serve#57004 [delendai]   commit-msg: installed
+2026-10-21T07:47:04.514Z cli-serve#57004 [delendai]   reference-transaction: installed
+2026-10-21T07:47:04.514Z cli-serve#57004 [delendai]   pre-push: installed
+2026-10-21T07:47:04.514Z cli-serve#57004 [delendai]   post-checkout: installed
+2026-10-21T07:47:04.514Z cli-serve#57004 [delendai]   post-merge: installed
+2026-10-21T07:47:04.514Z cli-serve#57004 [delendai] work refs will be named `unknown-agent` — no model or agent is declared here.
+2026-10-21T07:47:04.514Z cli-serve#57004 [delendai]       fix: set DELENDAI_AGENT_ID to the exact model doing the work (e.g. claude-opus-5).
+2026-10-21T07:47:04.838Z cli-serve#57004 [delendai] work doctor: 1 of 12 workflow invariant(s) do not hold — run `delendai work doctor`
+2026-10-21T07:47:04.838Z cli-serve#57004 [delendai]   ✗ checkout-clean: 12 path(s): M package.json, M  tsconfig.json, ?? .claude/, ?? .codex/, ?? .envrc
+2026-10-21T07:47:04.838Z cli-serve#57004 [delendai]       fix: git restore --staged --worktree -- <path>
+2026-10-21T07:47:04.916Z cli-serve#57004 [delendai] error-reporting is ON: delendai bugs are reported automatically as de-duplicated issues on CartagoGit/delendai.
+2026-10-21T07:47:04.916Z cli-serve#57004 [delendai] Only delendai-internal errors are sent (error type, delendai stack frames, versions) — never your code, file contents, paths, branch names, environment or project data.
+2026-10-21T07:47:04.916Z cli-serve#57004 [delendai] To turn it off, set `plugins.error-reporting.options.enabled = false` in delendai.config.json.
+2026-10-21T07:47:04.921Z cli-serve#57004 [delendai] No component commits finished slices: `commit-policy` is not persisting them (absent, or `commit.enabled` false / no slice trigger) and `proposals.persist.mode` is unset or "none".
+2026-10-21T07:47:04.921Z cli-serve#57004 [delendai] Slices will complete and their work will stay uncommitted, so no proposal can produce the `shipped-in` SHA its closing gate requires. Either enable `plugins.commit-policy.options.commit` with a slice trigger, or set `plugins.proposals.options.persist.mode` to "commit" (or "commit-and-push"). If you commit by hand, this is expected.
+2026-10-21T07:47:04.963Z cli-serve#57004 === Server summary ===
+2026-10-21T07:47:04.963Z cli-serve#57004   What is running, which surface is exposed, and how tools are loaded.
+2026-10-21T07:47:04.963Z cli-serve#57004 [info] DelendAI ready
+2026-10-21T07:47:04.963Z cli-serve#57004 version        0.1.0
+2026-10-21T07:47:04.963Z cli-serve#57004 workspace      /home/toxic/estate/ranch/drover
+2026-10-21T07:47:04.963Z cli-serve#57004 preset         custom
+2026-10-21T07:47:04.963Z cli-serve#57004 surface        managed · lazy loading enabled
+2026-10-21T07:47:04.963Z cli-serve#57004 tools          7 visible / 232 available
+2026-10-21T07:47:04.963Z cli-serve#57004 plugins        38 configured · 0 loaded · 0 warm
+2026-10-21T07:47:04.963Z cli-serve#57004   reason: managed by default at boot; the per-client mode is decided at MCP handshake from client capabilities (see stderr for the resolved reason)
+2026-10-21T07:47:04.963Z cli-serve#57004 report         medium (default)
+2026-10-21T07:47:04.963Z cli-serve#57004 
+2026-10-21T07:47:04.963Z cli-serve#57004 === Available capabilities ===
+2026-10-21T07:47:04.963Z cli-serve#57004   The skills and resources that can be requested when needed.
+2026-10-21T07:47:04.963Z cli-serve#57004 skills        8 available · 0 preloaded
+2026-10-21T07:47:04.963Z cli-serve#57004 resources     12 available
+2026-10-21T07:47:04.963Z cli-serve#57004 
+2026-10-21T07:47:04.963Z cli-serve#57004 === Context cost per request ===
+2026-10-21T07:47:04.963Z cli-serve#57004   The schema tokens sent to the model for the visible tool surface.
+2026-10-21T07:47:04.963Z cli-serve#57004 visible tools  ~1,858 tokens · 7.3 KiB of schemas
+2026-10-21T07:47:04.963Z cli-serve#57004 full surface   ~20,177 tokens
+2026-10-21T07:47:04.963Z cli-serve#57004 saved          ~18,319 tokens · 90.8%
+2026-10-21T07:47:04.963Z cli-serve#57004 
+2026-10-21T07:47:04.963Z cli-serve#57004 === Plugin loading ===
+2026-10-21T07:47:04.963Z cli-serve#57004   Plugins loaded now and plugins waiting for their first use.
+2026-10-21T07:47:04.963Z cli-serve#57004   loaded at startup (1): core
+2026-10-21T07:47:04.963Z cli-serve#57004   lazy loaded on demand (38): adaptive-optimizer, audit, auto-agent-selector, auto-plugin-selector, commit-policy, completion, container, conventions, context-for-change, deps, diagram, docs, env, forge, git, i18n, impact-analysis, project-health, quality-policy, link-check, logs, memory, notification, orchestrator-runner, agent-orchestrator, perf, proposals, project-kpis, quality, rules, search, security, status-marker, tech-debt, test-convention, test-policy, usage-tracking, error-reporting
+2026-10-21T07:47:04.963Z cli-serve#57004 
+2026-10-21T07:47:04.963Z cli-serve#57004 === Managed runtime ===
+2026-10-21T07:47:04.963Z cli-serve#57004   Runtime policies for lazy activation, eviction, and MCP surface refreshes.
+2026-10-21T07:47:04.963Z cli-serve#57004 lazy activation      enabled
+2026-10-21T07:47:04.963Z cli-serve#57004 module loading       lazy
+2026-10-21T07:47:04.963Z cli-serve#57004 internal routing     enabled
+2026-10-21T07:47:04.963Z cli-serve#57004 idle eviction        5m
+2026-10-21T07:47:04.963Z cli-serve#57004 max warm plugins     8
+2026-10-21T07:47:04.963Z cli-serve#57004 list_changed needed  yes
+2026-10-21T07:47:04.963Z cli-serve#57004 
