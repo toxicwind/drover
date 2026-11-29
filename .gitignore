@@ -1,0 +1,8 @@
+node_modules/
+sidecar/node_modules/
+*.tgz
+*.vsix
+dist/
+.cache/
+.delendai/
+*.log
