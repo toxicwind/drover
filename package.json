@@ -105,6 +105,10 @@
       {
         "command": "drover.runInTerminal",
         "title": "ModelPilot: Run in Terminal"
+      },
+      {
+        "command": "drover.acpPrompt",
+        "title": "Drover: ACP Prompt"
       }
     ],
     "keybindings": [
@@ -357,7 +361,11 @@
     "validate": "bun run typecheck && bun run test",
     "test": "bun test",
     "test:coverage": "bun test --coverage",
-    "lint": "bunx biome check src tests 2>/dev/null || true"
+    "lint": "bunx biome check src tests 2>/dev/null || true",
+    "host": "node bin/drover-host.mjs",
+    "host:ws": "node bin/drover-host.mjs --ws",
+    "host:edge": "node src/host/edge-mcp.mjs",
+    "test:host": "node --test test/host-acp.test.mjs"
   },
   "devDependencies": {
     "@types/bun": "^1.4.4",

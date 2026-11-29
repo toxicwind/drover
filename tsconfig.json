@@ -1,9 +1,13 @@
 {
   "compilerOptions": {
-    "types": ["bun"],
-    "module": "commonjs",
+    "types": [
+      "bun"
+    ],
+    "module": "ESNext",
     "target": "ES2022",
-    "lib": ["ES2022"],
+    "lib": [
+      "ES2022"
+    ],
     "outDir": "dist",
     "rootDir": "src",
     "sourceMap": true,
@@ -13,10 +17,16 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
     "useDefineForClassFields": false
   },
-  "include": ["src/**/*.ts"],
-  "exclude": ["node_modules", "dist", "sidecar"]
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "sidecar"
+  ]
 }

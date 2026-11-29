@@ -1,5 +1,15 @@
 # Changelog
 
+All notable changes to this project are documented here. Format follows
+[Keep a Changelog](https://keepachangelog.com/) — versions use
+[SemVer](https://semver.org/).
+
+## [Unreleased] — 2026-11-28
+
+### Added
+
+- Initial public release (marquee pass)
+
 Auto-backfilled from git history 2026-11-02 (real commits only).
 
 ## 2026-10-30
