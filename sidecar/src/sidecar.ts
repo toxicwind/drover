@@ -6,7 +6,7 @@
  *
  * Reference: Gemini API — Tool retrieval (EAP), 2026-08-21
  *
- *   Server-side:
+ *   Server-side (default when tool count >= TOOL_SEARCH_THRESHOLD):
  *     - { type: "tool_search" } in tools array
  *     - defer_loading: true on each deferred tool
  *     - Optional short_description for compact retrieval summary
@@ -17,6 +17,7 @@
  *     - { type: "tool_search", execution: "client", name, description, parameters }
  *     - Model emits function_call for the search tool
  *     - App returns matched schemas inline within function_result.result
+ *     - previous_interaction_id links Turn 1 (search) → Turn 2 (execution)
  *
  *   Rules enforced here:
  *     - defer_loading: true ONLY when tool_search is present (else 400)
@@ -45,7 +46,7 @@ interface ModelInfo {
 }
 
 const MODELS: ModelInfo[] = [
-  { id: EAP_MODEL,                name: 'Gemini Flash (Tool Retrieval)', family: 'gemini', version: 'tool-retrieval', maxInput: 1048576, maxOutput: 65536 },
+  { id: EAP_MODEL,                name: 'Gemini Flash (Tool Retrieval)', family: 'gemini', version: 'tool-retrieval',       maxInput: 1048576, maxOutput: 65536 },
   { id: 'gemini-3.8-flash',       name: 'Gemini 3.8 Flash',              family: 'gemini', version: '3.8',             maxInput: 1048576, maxOutput: 65536 },
   { id: 'gemini-3.7-flash',       name: 'Gemini 3.7 Flash',              family: 'gemini', version: '3.7',             maxInput: 1048576, maxOutput: 65536 },
   { id: 'gemini-3.1-pro-preview', name: 'Gemini 3.1 Pro Preview',        family: 'gemini', version: '3.1',             maxInput: 1048576, maxOutput: 65536 },
@@ -53,6 +54,8 @@ const MODELS: ModelInfo[] = [
   { id: 'gemini-2.5-pro',         name: 'Gemini 2.5 Pro',                family: 'gemini', version: '2.5',             maxInput: 1048576, maxOutput: 65536 },
   { id: 'gemini-2.5-flash',       name: 'Gemini 2.5 Flash',              family: 'gemini', version: '2.5',             maxInput: 1048576, maxOutput: 65536 },
 ];
+
+const SEARCH_TOOL_NAME = 'drover_tool_search';
 
 class EapProvider implements vscode.LanguageModelChatProvider {
   private client: GoogleGenAI | null = null;
@@ -69,7 +72,7 @@ class EapProvider implements vscode.LanguageModelChatProvider {
 
     if (!key) {
       throw new Error(
-        'Gemini API key not configured. Run "Drover: Add API Key" or set GEMINI_API_KEY.'
+        'Gemini API key not configured for Drover EAP. Set one of: drover.google.apikey (VS Code setting), GEMINI_API_KEY, or GOOGLE_API_KEY. Run "Drover: Add API Key" or add the key to your environment, then reload the window.'
       );
     }
 
@@ -110,62 +113,184 @@ class EapProvider implements vscode.LanguageModelChatProvider {
       req.previous_interaction_id = this.lastInteractionId;
     }
 
+    const interactionsCreate = client.interactions?.create;
+
     // Preferred path: interactions.create (EAP tool retrieval).
-    if (client.interactions?.create) {
-      const interaction: any = await client.interactions.create(req);
-      this.lastInteractionId = interaction.id || null;
-
-      for (const s of interaction.steps || []) {
-        if (token.isCancellationRequested) return;
-
-        if (s.type === 'function_call' && s.name) {
-          progress.report(
-            new vscode.LanguageModelToolCallPart(
-              s.id || s.name,
-              s.name,
-              (s.arguments || {}) as object
-            )
-          );
-        } else if (s.type === 'mcp_server_tool_call' && s.name) {
-          progress.report(
-            new vscode.LanguageModelToolCallPart(
-              s.id || s.name,
-              `${s.server_name || 'mcp'}:${s.name}`,
-              (s.arguments || {}) as object
-            )
-          );
-        } else if (s.type === 'text' && s.text) {
-          progress.report(new vscode.LanguageModelTextPart(s.text));
-        }
-      }
+    if (typeof interactionsCreate === 'function') {
+      await this.runInteractions(
+        client, model, req, tools, progress, token
+      );
       return;
     }
 
     // Fallback: generateContentStream (no tool retrieval).
     if (client.models?.generateContentStream) {
-      const stream = await client.models.generateContentStream({
-        model: model.id,
-        contents: messages.map((m) => ({
-          role: m.role === vscode.LanguageModelChatMessageRole.User ? 'user' : 'model',
-          parts: m.content
-            .filter((p): p is vscode.LanguageModelTextPart =>
-              p instanceof vscode.LanguageModelTextPart
-            )
-            .map((p) => ({ text: p.value })),
-        })),
-      });
-
-      for await (const chunk of stream) {
-        if (token.isCancellationRequested) return;
-        const text = (chunk as any).text;
-        if (text) progress.report(new vscode.LanguageModelTextPart(text));
-      }
+      await this.runFallback(client, model, messages, progress, token);
       return;
     }
 
     throw new Error(
-      'EAP SDK not present. Install google-genai-2.16.0.tgz (EAP preview build).'
+      'EAP SDK not present. Install google-genai-2.16.0.tgz (EAP preview build) from gs://gemini-api-eap-sdks/toolRetrieval/.'
     );
+  }
+
+  private async runInteractions(
+    client: any,
+    model: vscode.LanguageModelChatInformation,
+    req: any,
+    tools: any[],
+    progress: vscode.Progress<vscode.LanguageModelResponsePart2>,
+    token: vscode.CancellationToken
+  ): Promise<void> {
+    let interaction: any = await client.interactions.create(req);
+    this.lastInteractionId = interaction.id || null;
+
+    // Detect whether the server used client-side retrieval (emits a
+    // function_call for our search tool). If so, run Turn 2 to return
+    // retrieved schemas and get the actual tool call.
+    const searchCall = interaction.steps?.find(
+      (s: any) => s.type === 'function_call' && s.name === SEARCH_TOOL_NAME
+    );
+
+    if (searchCall) {
+      await this.runClientSideTurn2(
+        client, model, this.extractInput(req), searchCall, tools, progress, token
+      );
+      return;
+    }
+
+    // Server-side mode: report every step, including tool_search_*.
+    for (const s of interaction.steps || []) {
+      if (token.isCancellationRequested) return;
+
+      if (s.type === 'function_call' && s.name && s.name !== SEARCH_TOOL_NAME) {
+        progress.report(
+          new vscode.LanguageModelToolCallPart(
+            s.id || s.name,
+            s.name,
+            (s.arguments || {}) as object
+          )
+        );
+      } else if (s.type === 'mcp_server_tool_call' && s.name) {
+        progress.report(
+          new vscode.LanguageModelToolCallPart(
+            s.id || s.name,
+            `${s.server_name || 'mcp'}:${s.name}`,
+            (s.arguments || {}) as object
+          )
+        );
+      } else if (s.type === 'text' && s.text) {
+        progress.report(new vscode.LanguageModelTextPart(s.text));
+      } else if (s.type === 'tool_search_call') {
+        progress.report(new vscode.LanguageModelTextPart(
+          `[tool_search_call] ${JSON.stringify(s.arguments || {})}`
+        ));
+      } else if (s.type === 'tool_search_result') {
+        progress.report(new vscode.LanguageModelTextPart(
+          `[tool_search_result] ${JSON.stringify(s.result || [])}`
+        ));
+      }
+    }
+  }
+
+  private async runClientSideTurn2(
+    client: any,
+    model: vscode.LanguageModelChatInformation,
+    input: any[],
+    searchCall: any,
+    tools: any[],
+    progress: vscode.Progress<vscode.LanguageModelResponsePart2>,
+    token: vscode.CancellationToken
+  ): Promise<void> {
+    // Turn 2: return all available tool schemas as the search result,
+    // then let the model call the tool it actually wants.
+    const retrievedSchemas = tools.map((t) => ({
+      type: 'function',
+      name: t.name,
+      description: t.description,
+      parameters: t.inputSchema || { type: 'object', properties: {} },
+    }));
+
+    const turn2Req: any = {
+      model: model.id,
+      input: [
+        ...input,
+        {
+          type: 'function_result',
+          name: SEARCH_TOOL_NAME,
+          callId: searchCall.id,
+          result: retrievedSchemas,
+        },
+      ],
+      previous_interaction_id: this.lastInteractionId,
+      tools: tools.map((t) => ({
+        type: 'function',
+        name: t.name,
+        description: t.description,
+        parameters: t.inputSchema || { type: 'object', properties: {} },
+      })),
+    };
+
+    const interaction2: any = await client.interactions.create(turn2Req);
+    this.lastInteractionId = interaction2.id || null;
+
+    for (const s of interaction2.steps || []) {
+      if (token.isCancellationRequested) return;
+
+      if (s.type === 'function_call' && s.name && s.name !== SEARCH_TOOL_NAME) {
+        progress.report(
+          new vscode.LanguageModelToolCallPart(
+            s.id || s.name,
+            s.name,
+            (s.arguments || {}) as object
+          )
+        );
+      } else if (s.type === 'mcp_server_tool_call' && s.name) {
+        progress.report(
+          new vscode.LanguageModelToolCallPart(
+            s.id || s.name,
+            `${s.server_name || 'mcp'}:${s.name}`,
+            (s.arguments || {}) as object
+          )
+        );
+      } else if (s.type === 'text' && s.text) {
+        progress.report(new vscode.LanguageModelTextPart(s.text));
+      } else if (s.type === 'tool_search_call') {
+        progress.report(new vscode.LanguageModelTextPart(
+          `[tool_search_call] ${JSON.stringify(s.arguments || {})}`
+        ));
+      } else if (s.type === 'tool_search_result') {
+        progress.report(new vscode.LanguageModelTextPart(
+          `[tool_search_result] ${JSON.stringify(s.result || [])}`
+        ));
+      }
+    }
+  }
+
+  private async runFallback(
+    client: any,
+    model: vscode.LanguageModelChatInformation,
+    messages: readonly vscode.LanguageModelChatRequestMessage[],
+    progress: vscode.Progress<vscode.LanguageModelResponsePart2>,
+    token: vscode.CancellationToken
+  ): Promise<void> {
+    const stream = await client.models.generateContentStream({
+      model: model.id,
+      contents: messages.map((m) => ({
+        role: m.role === vscode.LanguageModelChatMessageRole.User ? 'user' : 'model',
+        parts: m.content
+          .filter((p): p is vscode.LanguageModelTextPart =>
+            p instanceof vscode.LanguageModelTextPart
+          )
+          .map((p) => ({ text: p.value })),
+      })),
+    });
+
+    for await (const chunk of stream) {
+      if (token.isCancellationRequested) return;
+      const text = (chunk as any).text;
+      if (text) progress.report(new vscode.LanguageModelTextPart(text));
+    }
   }
 
   async provideTokenCount(
@@ -206,7 +331,7 @@ class EapProvider implements vscode.LanguageModelChatProvider {
         } else if (p instanceof vscode.LanguageModelToolResultPart) {
           parts.push({
             type: 'function_result',
-            name: p.callId,
+            name: p.name,
             callId: p.callId,
             result: p.content,
           });
@@ -219,23 +344,41 @@ class EapProvider implements vscode.LanguageModelChatProvider {
     return out;
   }
 
+  private extractInput(req: any): any[] {
+    return req.input || [];
+  }
+
   /*
    * Converts VS Code tool declarations to Gemini tool format.
    *
-   * When tool count >= TOOL_SEARCH_THRESHOLD, switches to server-side
-   * retrieval:
-   *   - prepends { type: "tool_search" }
-   *   - marks every tool with defer_loading: true
-   *   - sets short_description for the retrieval index
+   * Retrieval mode (controlled by drover.retrievalMode setting):
+   *   "auto"   — tool count >= TOOL_SEARCH_THRESHOLD → server-side; else client-side
+   *   "server" — always server-side (tool_search + defer_loading)
+   *   "client" — always client-side (tool_search with execution: "client")
    *
    * Rule (spec): defer_loading without tool_search = 400 INVALID_ARGUMENT.
-   * This sidecar only sets defer_loading inside the branch that also
-   * emits tool_search, so the rule is never violated.
+   * Server-side and client-side are mutually exclusive per request.
    */
   private convertTools(tools: readonly vscode.LanguageModelChatTool[]): any[] {
     if (!tools || tools.length === 0) return [];
 
-    const useSearch = tools.length >= TOOL_SEARCH_THRESHOLD;
+    const cfg = vscode.workspace.getConfiguration('drover');
+    const mode = (cfg.get<string>('retrievalMode') || 'auto').toLowerCase();
+
+    let useSearch = false;
+    let clientSide = false;
+
+    if (mode === 'server') {
+      useSearch = true;
+      clientSide = false;
+    } else if (mode === 'client') {
+      useSearch = true;
+      clientSide = true;
+    } else {
+      // auto: threshold-based, server-side when many tools
+      useSearch = tools.length >= TOOL_SEARCH_THRESHOLD;
+      clientSide = false;
+    }
 
     const decls = tools.map((t) => {
       const decl: any = {
@@ -245,7 +388,7 @@ class EapProvider implements vscode.LanguageModelChatProvider {
         parameters: t.inputSchema || { type: 'object', properties: {} },
       };
 
-      if (useSearch) {
+      if (useSearch && !clientSide) {
         decl.defer_loading = true;
         const desc = (t.description || '').trim();
         decl.short_description = desc.length > 80 ? desc.slice(0, 77) + '...' : desc;
@@ -253,6 +396,34 @@ class EapProvider implements vscode.LanguageModelChatProvider {
 
       return decl;
     });
+
+    if (clientSide) {
+      const searchTool: any = {
+        type: 'tool_search',
+        execution: 'client',
+        name: SEARCH_TOOL_NAME,
+        description: 'Search the available tool registry for relevant tool schemas.',
+        parameters: {
+          type: 'object',
+          properties: {
+            query: {
+              type: 'string',
+              description: 'Tool name or purpose to search for.',
+            },
+            namespace: {
+              type: 'string',
+              description: 'Namespace filter (e.g. "billing", "auth").',
+            },
+            limit: {
+              type: 'integer',
+              description: 'Maximum number of tools to return.',
+            },
+          },
+          required: ['query'],
+        },
+      };
+      return [searchTool, ...decls];
+    }
 
     return useSearch ? [{ type: 'tool_search' }, ...decls] : decls;
   }
