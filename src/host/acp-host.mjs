@@ -62,7 +62,7 @@ export class AcpHost {
       case "session/new": return this.sessionNew(params);
       case "session/prompt": return this.sessionPrompt(params);
       case "session/resume": return this.sessionResume(params);
-      case "session/list": return { sessions: this.store.listSessions() };
+      case "session/list": return this.sessionList();
       case "session/close": this.store.setStatus(params.sessionId, "closed"); return { closed: true };
       case "session/delete": this.store.setStatus(params.sessionId, "deleted"); return { deleted: true };
       case "session/set_config_option": return this.sessionSetConfig(params);
@@ -93,6 +93,15 @@ export class AcpHost {
     this.notify("session/update", { sessionId: id, update: { type: "session_created", sessionId: id } });
     if (this.metrics) this.metrics.inc("session.new", 1);
     return { sessionId: id };
+  }
+
+  // session/list merges drover ACP sessions with the live ego surface.
+  async sessionList() {
+    const sessions = this.store.listSessions();
+    const surface = this.backend && this.backend.listSurface ? await this.backend.listSurface() : null;
+    if (!surface) return { sessions };
+    if (surface.ok === false) return { sessions, surfaceError: surface.error || "ego surface unavailable" };
+    return { sessions, taskSpaces: surface.taskSpaces || [], tabs: surface.tabs || [] };
   }
 
   sessionFork(params) {

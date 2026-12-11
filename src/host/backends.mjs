@@ -110,6 +110,27 @@ console.log(JSON.stringify(out));
     const line = combined.split("\n").pop();
     try { return JSON.parse(line); } catch { return { ok: false, error: "unparseable ego output", raw: combined }; }
   }
+
+  // Read-only ego surface: task spaces + open tabs (no task space created).
+  async listSurface() {
+    const script = `const ego = globalThis.ego;
+const out = { ok: true };
+try {
+  const spaces = await ego.listTaskSpaces();
+  const tabs = await ego.listTabs();
+  out.taskSpaces = (spaces && spaces.taskSpaces) || [];
+  out.tabs = (tabs && tabs.tabs) || [];
+} catch (e) { out.ok = false; out.error = e.message; out.error_code = e.error_code; }
+console.log(JSON.stringify(out));`;
+    const res = await runNode(this.bin, ["nodejs"], script, 30000);
+    if (!res.ok) return { ok: false, error: res.error || `ego-browser exited ${res.code}`, stderr: res.stderr };
+    const line = (res.stdout + res.stderr).trim().split("\n").pop();
+    try {
+      return JSON.parse(line);
+    } catch {
+      return { ok: false, error: "unparseable ego output" };
+    }
+  }
 }
 
 export class ProprietaryBackend {
