@@ -256,3 +256,7 @@ tau-test2.log
 tau-test3.log
 tau-test.log
 *.tmp
+
+# drover pen-specific (2026-12-11)
+*.vsix
+env-manifest.detected.json
