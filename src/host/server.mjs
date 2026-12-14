@@ -74,7 +74,15 @@ function serveWs(store, backend, opts, logger, metrics) {
       return;
     }
     if (conn._host) conn._host.handle(parseLine(initial)).then((res) => res && conn.send(encode(res)));
-  }, (req) => tokenOk(req, opts.token));
+  }, (req) => tokenOk(req, opts.token), (req, socket) => {
+    if (req.url.startsWith("/healthz")) {
+      const body = JSON.stringify({ ok: true, uptimeMs: metrics.snapshot().uptimeMs, counters: metrics.snapshot().counters, backend: backend.name });
+      socket.end(`HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ncontent-length: ${Buffer.byteLength(body)}\r\nConnection: close\r\n\r\n${body}`);
+      return;
+    }
+    const body = JSON.stringify({ error: "upgrade-required" });
+    socket.end(`HTTP/1.1 426 Upgrade Required\r\ncontent-type: application/json\r\ncontent-length: ${Buffer.byteLength(body)}\r\nConnection: close\r\n\r\n${body}`);
+  });
   server.listen(opts.port, opts.host, () => logger.info("listening", { url: `ws://${opts.host}:${opts.port}`, backend: backend.name }));
   return server;
 }

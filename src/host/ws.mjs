@@ -23,10 +23,17 @@ function parseFrames(buf) {
   }
   return { frames, rest: buf.subarray(offset) };
 }
-export function attachWebSocket(server, onConnection, verify) {
+export function attachWebSocket(server, onConnection, verify, onNonWsUpgrade) {
   server.on("upgrade", (req, socket) => {
     const key = req.headers["sec-websocket-key"];
-    if (!key) { socket.destroy(); return; }
+    const isWs = (req.headers.upgrade || "").toLowerCase() === "websocket";
+    if (!isWs || !key) {
+      // Non-WebSocket upgrades (e.g. h2c from browser/curl-impersonate probes)
+      // land here instead of the request handler; answer them, don't destroy.
+      if (onNonWsUpgrade) { try { onNonWsUpgrade(req, socket); } catch { socket.destroy(); } }
+      else socket.destroy();
+      return;
+    }
     if (verify && !verify(req)) { socket.destroy(); return; }
     socket.write("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: " + acceptKey(key) + "\r\n\r\n");
     let buf = Buffer.alloc(0);

@@ -24,3 +24,4 @@ drover is the ACP reference host wired to ego lite: sessions, prompts, elicitati
 - Health: `curl -s http://100.72.199.93:25222/healthz` (or loopback) → 200.
 - `/healthz` and `session/*` are the wire contract; `--allow-code` is required before any raw `js` / `cdp` / `serverFetch` escape is offered.
 - Path moved 2026-12-06 from `control-plane/product/chiron` to `drover/`.
+- Daemon name settled **drover** 2026-12-14 (pitchfork `[daemons.drover]`, port 25222); the 2026-12-11 `chiron` daemon rename was reverted — see `fleet/omp-hyper/caveats/daemon-name.md`. WS token string unchanged (legacy value, not the daemon name; see caveat).
