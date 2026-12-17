@@ -78,21 +78,15 @@ const DROVER = new URL("./drover-host.mjs", import.meta.url).pathname;
 const EGO_SSH = new URL("./ego-ssh", import.meta.url).pathname;
 let shimCache = { at: 0, targets: null };
 let shimInflight = null;
-const SHIM_FRESH_MS = 10000, SHIM_STALE_MS = 180000;
 function droverTargets() {
-  const age = Date.now() - shimCache.at;
-  if (shimCache.targets && age < SHIM_FRESH_MS) return Promise.resolve(shimCache.targets);
-  if (shimCache.targets && age < SHIM_STALE_MS) { refreshTargets(); return Promise.resolve(shimCache.targets); }
-  return refreshTargets();
-}
-function refreshTargets() {
+  if (Date.now() - shimCache.at < 60000 && shimCache.targets) return Promise.resolve(shimCache.targets);
   if (shimInflight) return shimInflight;
   shimInflight = new Promise(resolve => {
     const sid = "sess-cdp-shim-" + Date.now().toString(36);
     const child = spawn("node", [DROVER, "--stdio"],
       { stdio: ["pipe", "pipe", "ignore"], env: { ...process.env, EGO_BROWSER_BIN: EGO_SSH } });
     let seq = 1, updates = [], done = false;
-    const finish = targets => { if (!done) { done = true; shimInflight = null; if (targets.length || !shimCache.targets) shimCache = { at: Date.now(), targets }; child.kill(); resolve(shimCache.targets || targets); } };
+    const finish = targets => { if (!done) { done = true; shimCache = { at: Date.now(), targets }; shimInflight = null; child.kill(); resolve(targets); } };
     const timer = setTimeout(() => finish([]), 30000);
     readline.createInterface({ input: child.stdout }).on("line", line => {
       let m; try { m = JSON.parse(line); } catch { return; }
@@ -113,16 +107,6 @@ function refreshTargets() {
   });
   return shimInflight;
 }
-const isExtension = t => (t.url || "").startsWith("chrome-extension://");
-async function extensionProof() {
-  const targets = await droverTargets();
-  const ext = targets.filter(isExtension);
-  const named = n => ext.filter(t => ((t.title||"")+" "+(t.url||"")).toLowerCase().includes(n));
-  return { active: active === "drover-shim" ? "drover-shim" : active?.name || null,
-    totalTargets: targets.length, byType: Object.fromEntries([...new Set(targets.map(t=>t.type))].map(k=>[k,targets.filter(t=>t.type===k).length])),
-    extensionTargets: ext, loggy: named("loggy"), tampermonkey: named("tampermonkey"),
-    note: ext.length ? "extension targets visible" : "no chrome-extension targets in this target space (task-space/helper view: page+browser_ui only); loggy/tampermonkey need ego desktop real CDP route up" };
-}
 
 async function handleShim(socket, head) {
   const path = head.split(" ")[1] || "/";
@@ -134,16 +118,15 @@ async function handleShim(socket, head) {
     Browser: "ego-helper-cdp-shim", "Protocol-Version": "1.3",
     note: "real CDP unreachable on all routes; targets via drover helper-cdp, no raw websocket — drive via drover ACP",
   });
-  if (path.startsWith("/extensions")) return send(200, await extensionProof());
-  if (path.startsWith("/json/list") || path === "/json" || path.startsWith("/json/")) return send(200, await droverTargets());
+  if (path.startsWith("/json/list") || path === "/json") return send(200, await droverTargets());
+  // /json/new, /json/close, /json/activate etc. must fail loudly, never
+  // false-succeed (browser-router tab-open depends on it).
   return send(501, { error: "drover-shim: only /json/version and /json/list; use drover ACP helper-cdp for CDP methods" });
 }
 
 function status() {
   return {
-    ok: active !== "drover-shim" && !!active, shim: active === "drover-shim",
-    shimCacheAgeMs: shimCache.at ? Date.now() - shimCache.at : null,
-    shimTargets: shimCache.targets?.length ?? null,
+    ok: true,
     active: active === "drover-shim" ? "drover-shim" : active?.name || null,
     routes: ROUTES.map(r => ({ name: r.name, host: r.host, port: r.port, ...routeState.get(r.name) })),
     localPorts: LOCAL_PORTS,
@@ -153,7 +136,6 @@ function status() {
 function onConnection(socket) {
   socket.once("data", first => {
     const head = first.toString("latin1", 0, Math.min(first.length, 512));
-    if (/^GET \/extensions\b/.test(head) && (!active || active === "drover-shim")) return handleShim(socket, head);
     if (/^GET \/(healthz|routes)\b/.test(head)) {
       const body = JSON.stringify(status(), null, 1);
       return socket.end(`HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ncontent-length: ${Buffer.byteLength(body)}\r\nconnection: close\r\n\r\n${body}`);
