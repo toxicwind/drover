@@ -1,22 +1,24 @@
 // Drover ACP host: stdio + WebSocket transports, auth, health, graceful shutdown.
 import http from "node:http";
+import { createHash, timingSafeEqual } from "node:crypto";
 import readline from "node:readline";
 import { Store } from "./store.mjs";
 import { AcpHost } from "./acp-host.mjs";
-import { EgoBackend, ProprietaryBackend, EchoBackend } from "./backends.mjs";
+import { EgoBackend, ProprietaryBackend, EchoBackend, BlackbirdBackend } from "./backends.mjs";
 import { attachWebSocket } from "./ws.mjs";
 import { parseLine, encode } from "./jsonrpc.mjs";
 import { Logger, Metrics } from "./obs.mjs";
 
 export function parseArgs(argv) {
-  const out = { transport: "stdio", host: "127.0.0.1", port: 25222, token: process.env.DROVER_TOKEN || "", backend: "ego", db: process.env.DROVER_DB || "", autoApprove: false, allowCode: false, allowExtended: false, runnerPath: process.env.DROVER_ACP_RUNNER || "", maxPrompt: 100000, promptTimeout: 180000, logLevel: process.env.DROVER_LOG_LEVEL || "info" };
+  const out = { transport: "stdio", host: "127.0.0.1", port: 25222, token: process.env.DROVER_TOKEN || "", backend: "ego", db: process.env.DROVER_DB || "", autoApprove: false, allowCode: process.env.DROVER_ALLOW_CODE === "1", allowExtended: false, runnerPath: process.env.DROVER_ACP_RUNNER || "", maxPrompt: 100000, promptTimeout: 180000, logLevel: process.env.DROVER_LOG_LEVEL || "info" };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]; const next = () => argv[++i];
     if (a === "--stdio") out.transport = "stdio";
     else if (a === "--ws" || a === "--listen") out.transport = "ws";
     else if (a === "--host") out.host = next();
     else if (a === "--port") out.port = Number(next());
-    else if (a === "--token") out.token = next();
+    else if (a === "--token") throw new Error("--token is refused (argv leaks via ps); inject DROVER_TOKEN via kryptos env");
+    else if (a === "--no-allow-code") out.allowCode = false;
     else if (a === "--backend") out.backend = next();
     else if (a === "--db") out.db = next();
     else if (a === "--ego-bin") out.egoBin = next();
@@ -33,6 +35,7 @@ export function parseArgs(argv) {
 
 export function makeBackend(opts) {
   if (opts.backend === "echo") return new EchoBackend();
+  if (opts.backend === "blackbird") return new BlackbirdBackend();
   if (opts.backend === "ego-proprietary") return new ProprietaryBackend({ runnerPath: opts.runnerPath });
   return new EgoBackend({ bin: opts.egoBin, allowCode: opts.allowCode });
 }
@@ -41,11 +44,18 @@ export function makeHost(store, backend, send, opts, logger, metrics) {
   return new AcpHost({ store, backend, send, autoApprove: opts.autoApprove, allowExtended: opts.allowExtended, maxPromptChars: opts.maxPrompt, promptTimeoutMs: opts.promptTimeout, logger, metrics });
 }
 
-function tokenOk(req, token) {
-  if (!token) return true;
+export function tokenOk(req, token) {
+  // Fail closed: no configured token = no WS access (main() also refuses
+  // to serve WS tokenless unless DROVER_ALLOW_ANON=1 is explicit).
+  if (!token) return false;
   const auth = req.headers["authorization"] || "";
-  if (auth.startsWith("Bearer ")) return auth.slice(7) === token;
-  try { return new URL(req.url, "http://x").searchParams.get("token") === token; } catch { return false; }
+  let presented = null;
+  if (auth.startsWith("Bearer ")) presented = auth.slice(7);
+  else { try { presented = new URL(req.url, "http://x").searchParams.get("token"); } catch { return false; } }
+  if (!presented) return false;
+  const a = createHash("sha256").update(presented).digest();
+  const b = createHash("sha256").update(token).digest();
+  return timingSafeEqual(a, b);
 }
 
 function serveStdio(store, backend, opts, logger, metrics) {
@@ -89,6 +99,9 @@ function serveWs(store, backend, opts, logger, metrics) {
 
 export async function main(argv = process.argv.slice(2)) {
   const opts = parseArgs(argv);
+  if (opts.transport === "ws" && !opts.token && process.env.DROVER_ALLOW_ANON !== "1") {
+    throw new Error("refusing to serve WS without DROVER_TOKEN (inject via kryptos; DROVER_ALLOW_ANON=1 only for explicit local dev)");
+  }
   const logger = new Logger(opts.logLevel);
   const metrics = new Metrics();
   const store = new Store(opts.db || ":memory:");
