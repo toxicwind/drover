@@ -50,3 +50,21 @@ ego desktop, not on pens. Drive them via real CDP when ego is up:
 (`chrome-extension://<id>/...`), then CDP websocket per target; or via
 drover helper-cdp `Target.getTargets`. Task-space targets do not show
 extension targets (verified 2026-12-17: page/browser_ui only).
+
+### Relaunching ego desktop with CDP (verified 2026-12-17)
+
+Desktop browser is `C:\Program Files\Citro Labs\ego lite\Application\ego.exe`
+— NOT `ego-browser.exe` in `.local\share\ego\active_version_dir` (that's the
+CLI/daemon client; CDP flags on it are meaningless). Custom switches must sit
+inside `--flag-switches-begin … --flag-switches-end`, preceded by
+`--source-shortcut-location=start-menu --restart`. SSH from pens lands
+session 0; `Start-Process` children die with the SSH job, interactive
+scheduled tasks are refused `0x800710E0`. Working launch: WMI
+`Win32_Process.Create` with the full envelope command line
+(`--remote-debugging-port=9223 --remote-allow-origins=*` + lag-fix flags) —
+escapes the SSH job, CDP answers `Chrome/158.0.8127.89` in ~6s, survives
+disconnect. Profile: `AppData\Local\Citro Labs\ego lite\User Data\Default`.
+Extensions verified via real CDP `/json/list` service_worker targets:
+Loggy 1.5.0 `gaefhhegebljimfnjjbbikhddkpilpaf`, Tampermonkey 5.5.1
+`dhdgffkkebhmkfjojejmpbldmpobfkfo`. Tailnet route is Tailscale-ACL denied;
+ssh-forward and LAN portproxy routes verified live.
