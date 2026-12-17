@@ -90,7 +90,7 @@ function refreshTargets() {
   shimInflight = new Promise(resolve => {
     const sid = "sess-cdp-shim-" + Date.now().toString(36);
     const child = spawn("node", [DROVER, "--stdio"],
-      { stdio: ["pipe", "pipe", "ignore"], env: { ...process.env, EGO_BROWSER_BIN: EGO_SSH } });
+      { stdio: ["pipe", "pipe", "ignore"], env: { ...process.env, EGO_BROWSER_BIN: EGO_SSH, DROVER_ALLOW_CODE: process.env.DROVER_ALLOW_CODE || "1" } });
     let seq = 1, updates = [], done = false;
     const finish = targets => { if (!done) { done = true; shimInflight = null; if (targets.length || !shimCache.targets) shimCache = { at: Date.now(), targets }; child.kill(); resolve(shimCache.targets || targets); } };
     const timer = setTimeout(() => finish([]), 30000);
